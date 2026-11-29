@@ -125,7 +125,9 @@ const overlayVisible = page => page.$eval('#paywallOverlay', e => !e.hidden);
   let [dl] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), page.click('#btnDiaryPdf')]);
   const diary = await pdfText(dl, 'dzienniczek.pdf');
   check('Dzienniczek opieki stays free on real domain (9 pages, Polish chars)', diary.pages === 9 && diary.txt.includes('DZIENNICZEK OPIEKI OSOBY NIESAMODZIELNEJ') && diary.txt.includes('Częściowe'), diary.pages);
-  check('partner slot: neutral box, no invented business', (await page.textContent('#partnerBanner')).includes('Miejsce dla partnera – kontakt'));
+  check('coop box: quiet link to /kontakt.html, no affiliate box', await page.evaluate(() => !document.getElementById('partnerBanner') && !!document.querySelector('#h-coop') && document.querySelector('a[href="/kontakt.html"]') !== null));
+  check('owner phone NOT on homepage', !(await page.content()).replace(/\s/g, '').includes('579139744'));
+  check('RPO helpline 800 676 676 present', (await page.content()).includes('800 676 676'));
   check('no JS errors (calculator)', page.errors.length === 0, page.errors);
   await context.close();
 
@@ -190,13 +192,13 @@ const overlayVisible = page => page.$eval('#paywallOverlay', e => !e.hidden);
 
   // Próba oszustwa 1: podrobiony stan w localStorage
   await page.evaluate(() => {
-    localStorage.setItem('kalkulatorWzon.pay.v1', JSON.stringify({ ref: 'w' + 'a'.repeat(32), sid: 'cs_live_forgedforged1234', ts: Date.now() }));
+    localStorage.setItem('punktywzon.pay.v1', JSON.stringify({ ref: 'w' + 'a'.repeat(32), sid: 'cs_live_forgedforged1234', ts: Date.now() }));
     localStorage.setItem('paid', 'true'); localStorage.setItem('unlocked', '1');
   });
   await page.reload();
   await page.waitForTimeout(800);
   check('SECURITY: forged localStorage does not unlock', await overlayVisible(page));
-  check('SECURITY: forged payment record removed after server rejects it', await page.evaluate(() => localStorage.getItem('kalkulatorWzon.pay.v1') === null));
+  check('SECURITY: forged payment record removed after server rejects it', await page.evaluate(() => localStorage.getItem('punktywzon.pay.v1') === null));
 
   // Próba oszustwa 2: ręczne dopisanie ?platnosc=sukces (bez rozpoczętego zamówienia i z nim)
   await page.goto(PROD + '/?platnosc=sukces');
@@ -224,14 +226,14 @@ const overlayVisible = page => page.$eval('#paywallOverlay', e => !e.hidden);
   check('PDF: Polish diacritics (ąęółśżźćń ŁŻŹ)', pp.txt.includes('Łukasz Żółkiewski') && pp.txt.includes('ul. Źródlana 5/12, 90-001 Łódź') && pp.txt.includes('Łodzi') && /Wojewódzki Zespół/.test(pp.txt), pp.txt.slice(0, 400));
   check('PDF: form survived Stripe round-trip (PESEL, decision no., claims, sum)', pp.txt.includes('44051401359') && pp.txt.includes('WZON.4321.15.2026') && pp.txt.includes('89,910') && pp.txt.includes('Mycie rąk i twarzy'));
   check('after verified payment: preview unlocked', !(await overlayVisible(page)));
-  check('PRIVACY: temporary checkout snapshot removed after download', await page.evaluate(() => sessionStorage.getItem('kalkulatorWzon.checkout.v1') === null));
+  check('PRIVACY: temporary checkout snapshot removed after download', await page.evaluate(() => sessionStorage.getItem('punktywzon.checkout.v1') === null));
   await page.reload();
   await page.waitForTimeout(800);
   check('re-download possible after reload (server re-verifies)', !(await overlayVisible(page)) && (await page.textContent('#btnAppealPdf')).includes('opłacony'));
   check('SECURITY: zero CSP violations (payment flow incl. PDF)', (await page.evaluate(() => window.__csp)).length === 0, await page.evaluate(() => window.__csp));
   check('SECURITY: no third-party requests', page.external.length === 0, page.external);
   check('no JS errors (payment flow)', page.errors.length === 0, page.errors);
-  const paidRef = await page.evaluate(() => JSON.parse(localStorage.getItem('kalkulatorWzon.pay.v1')).ref);
+  const paidRef = await page.evaluate(() => JSON.parse(localStorage.getItem('punktywzon.pay.v1')).ref);
   await context.close();
 
   // Próba oszustwa 3: udostępniony link z opłaconym session_id w innej przeglądarce
@@ -240,12 +242,12 @@ const overlayVisible = page => page.$eval('#paywallOverlay', e => !e.hidden);
   await page.waitForTimeout(800);
   check('SECURITY: shared paid link does not unlock another browser', await overlayVisible(page));
   // Próba oszustwa 4: skradziony session_id + zgadywany ref
-  await page.evaluate(sid => localStorage.setItem('kalkulatorWzon.pay.v1', JSON.stringify({ ref: 'w' + 'b'.repeat(32), sid, ts: Date.now() })), paidSid);
+  await page.evaluate(sid => localStorage.setItem('punktywzon.pay.v1', JSON.stringify({ ref: 'w' + 'b'.repeat(32), sid, ts: Date.now() })), paidSid);
   await page.reload();
   await page.waitForTimeout(800);
   check('SECURITY: stolen session_id with wrong ref does not unlock', await overlayVisible(page));
   // Kontrola: ten sam sid z właściwym ref działa (blokuje ref, a nie błąd)
-  await page.evaluate(([sid, ref]) => localStorage.setItem('kalkulatorWzon.pay.v1', JSON.stringify({ ref, sid, ts: Date.now() })), [paidSid, paidRef]);
+  await page.evaluate(([sid, ref]) => localStorage.setItem('punktywzon.pay.v1', JSON.stringify({ ref, sid, ts: Date.now() })), [paidSid, paidRef]);
   await page.reload();
   await page.waitForTimeout(800);
   check('control: correct ref + sid unlocks', !(await overlayVisible(page)));

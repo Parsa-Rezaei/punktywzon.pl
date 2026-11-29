@@ -12,8 +12,8 @@
      strony płatności (BuyCoffee.to / link płatności).
    ================================================================ */
 const CONFIG = Object.freeze({
-  siteUrl: 'https://kalkulatorwzon.pl/',
-  contactEmail: '',            // np. 'kontakt@kalkulatorwzon.pl'
+  siteUrl: 'https://punktywzon.pl/',
+  contactEmail: '',            // np. 'kontakt@punktywzon.pl'
   buyCoffeeUrl: '',            // np. 'https://buycoffee.to/twoja-nazwa'
   blikPhone: '',               // np. '500 600 700' (zalecane: zostaw puste)
   blikRecipient: '',           // np. 'Jan Kowalski'
@@ -192,10 +192,10 @@ function escHtml(s) {
    localStorage tylko po zaznaczeniu „Zapamiętaj na tym urządzeniu”.
    PESEL nie jest zapisywany nigdy.
    ================================================================ */
-const STORE_KEY = 'kalkulatorWzon.v2';
-const REMEMBER_KEY = 'kalkulatorWzon.remember';
-const A11Y_KEY = 'kalkulatorWzon.a11y';
-const LEGACY_KEYS = ['kalkulatorWzon.v1'];
+const STORE_KEY = 'punktywzon.v2';
+const REMEMBER_KEY = 'punktywzon.remember';
+const A11Y_KEY = 'punktywzon.a11y';
+const LEGACY_KEYS = ['punktywzon.v1'];
 const MAX_STORED_CHARS = 200000;
 
 const state = {

@@ -1,0 +1,15 @@
+# punktywzon.pl – Kalkulator Punktów WZON
+
+> Bezpłatny kalkulator poziomu potrzeby wsparcia (WZON) według rozporządzenia MRiPS z 23.11.2023 r. (Dz.U. 2023 poz. 2581): 32 czynności, suma 25 najwyżej ocenionych, zaokrąglenie w górę. Pokazuje kwotę świadczenia wspierającego z ZUS (od 1.03.2026 do 28.02.2027: 70–74 pkt 792 zł, 75–79 pkt 1188 zł, 80–84 pkt 1583 zł, 85–89 pkt 2375 zł, 90–94 pkt 3562 zł, 95–100 pkt 4353 zł miesięcznie), terminy odwołania i generuje wniosek o ponowne rozpatrzenie sprawy (PDF). Obliczenia działają wyłącznie w przeglądarce.
+
+## Strony
+- [Kalkulator punktów WZON i generator wniosku](https://punktywzon.pl/): kalkulator 32 czynności, audyt decyzji, porównanie dla opiekuna, terminy, FAQ
+- [Kontakt i współpraca](https://punktywzon.pl/kontakt.html)
+
+## Najważniejsze zasady
+- Świadczenie wspierające od 1.01.2026 przysługuje od 70 pkt, niezależnie od dochodu.
+- Wniosek o ponowne rozpatrzenie sprawy: 14 dni od doręczenia decyzji WZON.
+- Wniosek do ZUS (elektronicznie): 3 miesiące od dnia, w którym decyzja WZON stała się ostateczna.
+- Bezpłatna pomoc: Rzecznik Praw Obywatelskich, infolinia 800 676 676; nieodpłatna pomoc prawna: https://np.ms.gov.pl/
+
+Serwis niezależny, niepowiązany z WZON ani ZUS; nie stanowi porady prawnej.

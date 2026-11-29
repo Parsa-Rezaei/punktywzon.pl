@@ -184,12 +184,28 @@ function escHtml(s) {
    PESEL nie jest zapisywany na stałe (wyjątek: tymczasowy zapis formularza
    w bieżącej karcie na czas płatności – CHECKOUT_KEY, usuwany po pobraniu PDF).
    ================================================================ */
-const STORE_KEY = 'kalkulatorWzon.v2';
-const REMEMBER_KEY = 'kalkulatorWzon.remember';
-const A11Y_KEY = 'kalkulatorWzon.a11y';
-const LEGACY_KEYS = ['kalkulatorWzon.v1'];
-const PAY_KEY = 'kalkulatorWzon.pay.v1';          // localStorage: tylko losowy identyfikator zamówienia + id sesji Stripe
-const CHECKOUT_KEY = 'kalkulatorWzon.checkout.v1'; // sessionStorage: pełny formularz na czas przejścia do płatności i powrotu
+const KEY_PREFIX = 'punktywzon.';
+const STORE_KEY = KEY_PREFIX + 'v2';
+const REMEMBER_KEY = KEY_PREFIX + 'remember';
+const A11Y_KEY = KEY_PREFIX + 'a11y';
+const PAY_KEY = KEY_PREFIX + 'pay.v1';          // localStorage: tylko losowy identyfikator zamówienia + id sesji Stripe
+const CHECKOUT_KEY = KEY_PREFIX + 'checkout.v1'; // sessionStorage: pełny formularz na czas przejścia do płatności i powrotu
+// Wcześniejsza nazwa serwisu – klucze przenosimy jednorazowo, żeby nikt nie stracił zapisanych danych ani prawa do PDF
+const OLD_PREFIX = ['kalkulator', 'Wzon.'].join('');
+const LEGACY_KEYS = [OLD_PREFIX + 'v1', KEY_PREFIX + 'v1'];
+function migrateOldKeys() {
+  ['localStorage', 'sessionStorage'].forEach(kind => {
+    let s; try { s = window[kind]; } catch (e) { return; }
+    ['v2', 'remember', 'a11y', 'pay.v1', 'checkout.v1'].forEach(suffix => {
+      try {
+        const v = s.getItem(OLD_PREFIX + suffix);
+        if (v !== null && s.getItem(KEY_PREFIX + suffix) === null) s.setItem(KEY_PREFIX + suffix, v);
+        s.removeItem(OLD_PREFIX + suffix);
+      } catch (e) { /* pamięć niedostępna */ }
+    });
+  });
+}
+migrateOldKeys();
 const CHECKOUT_MAX_AGE = 6 * 3600 * 1000;
 const MAX_STORED_CHARS = 200000;
 
@@ -348,7 +364,7 @@ function buildRows() {
   const wrap = document.getElementById('activityRows');
   const decOpts = optionsHtml(false), mineOpts = optionsHtml(true);
   wrap.innerHTML = ACTIVITIES.map((name, i) => `
-    <div class="act-row grid grid-cols-[2rem_minmax(0,1fr)] md:grid-cols-[2.5rem_minmax(0,1fr)_15.5rem_15.5rem] gap-2 md:gap-3 items-center p-3 rounded-xl border" data-i="${i}">
+    <div class="act-row grid grid-cols-[2rem_minmax(0,1fr)] md:grid-cols-[2.5rem_minmax(0,1fr)_14rem_14rem] gap-2 md:gap-3 items-center p-3 rounded-xl border" data-i="${i}">
       <span class="font-bold text-slate-700">${i + 1}.</span>
       <div class="min-w-0">
         <span class="act-name font-semibold">${name}</span>
@@ -1183,7 +1199,8 @@ function applyConfigText() {
 }
 function renderPartner() {
   const p = SAFE.partner, el = document.getElementById('partnerBanner');
-  if (p.name && (p.url || p.phone)) {
+  if (!el) { /* brak boksu partnera na stronie (tylko stopka „Współpraca”) */ }
+  else if (p.name && (p.url || p.phone)) {
     el.innerHTML = `<p class="text-xs uppercase font-bold opacity-80">Reklama · partner serwisu</p>
       <h2 class="mt-1 text-xl md:text-2xl font-bold">Zaniżona punktacja? Skonsultuj odwołanie z prawnikiem</h2>
       <p class="mt-2 opacity-95">${escHtml(p.name)}${p.pitch ? ' – ' + escHtml(p.pitch) : ''}</p>

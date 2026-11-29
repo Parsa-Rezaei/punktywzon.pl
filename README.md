@@ -61,7 +61,7 @@ Potem Deploy → Custom domains. GitHub Pages nie uruchamia funkcji weryfikując
 
 Po każdej zmianie w `public/assets/app.js`, `config.js` lub `app.css` zmień numer `?v=` w `<head>` pliku `public/index.html`.
 
-**Domena:** adres `https://kalkulatorwzon.pl/` występuje w `public/index.html` (canonical, og:url, og:image, JSON-LD), `public/assets/config.js`, `public/robots.txt` i `public/sitemap.xml`. Po zakupie innej domeny zamień go wszędzie.
+**Domena:** adres `https://punktywzon.pl/` występuje w `public/index.html` (canonical, og:url, og:image, JSON-LD), `public/assets/config.js`, `public/robots.txt` i `public/sitemap.xml`. Po zakupie innej domeny zamień go wszędzie.
 
 ## Struktura plików
 

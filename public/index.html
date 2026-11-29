@@ -21,9 +21,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=20261101">
-<script src="assets/config.js?v=20261101" defer></script>
-<script src="assets/app.js?v=20261101" defer></script>
+<link rel="stylesheet" href="assets/app.css?v=20261129">
+<script src="assets/config.js?v=20261129" defer></script>
+<script src="assets/app.js?v=20261129" defer></script>
 
 <script type="application/ld+json">
 {
@@ -77,41 +77,44 @@
 </script>
 </head>
 <body class="min-h-screen antialiased pb-20 lg:pb-0">
-<a href="#kalkulator" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">Przejdź do kalkulatora</a>
+<a href="#kalkulator" class="skip-link">Przejdź do kalkulatora</a>
 
-<!-- PASEK PRYWATNOŚCI I DOSTĘPNOŚCI -->
-<div class="bg-emerald-800 text-white">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center gap-3 md:justify-between">
-    <p class="flex items-start gap-2 text-sm md:text-base font-semibold" role="note">
-      <svg aria-hidden="true" class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+<div class="topbar no-print">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2">
+    <p class="text-sm text-slate-700 flex items-center gap-2" role="note">
+      <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
       <span>100% Prywatności: Wszystkie obliczenia i dane medyczne/funkcjonalne pozostają wyłącznie w przeglądarce i nigdzie nie są wysyłane.</span>
     </p>
-    <div class="flex gap-2 no-print" aria-label="Ustawienia dostępności">
-      <button type="button" id="btnFont" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-sm font-semibold" aria-pressed="false">A+ Większy tekst</button>
-      <button type="button" id="btnContrast" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-sm font-semibold" aria-pressed="false">Wysoki kontrast</button>
+    <div class="flex gap-2" aria-label="Ustawienia dostępności" role="group">
+      <button type="button" id="btnFont" class="btn-quiet" aria-pressed="false">A+ Większy tekst</button>
+      <button type="button" id="btnContrast" class="btn-quiet" aria-pressed="false">Wysoki kontrast</button>
     </div>
   </div>
 </div>
 
-<header class="bg-white border-b border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
-    <p class="text-sm font-semibold text-teal-700 uppercase tracking-wide">Świadczenie wspierające 2026 · ZUS · WZON</p>
-    <h1 class="mt-2 text-2xl md:text-4xl font-extrabold leading-tight text-slate-900">Kalkulator Punktów WZON (32 Czynności → Top 25) i Audytor Decyzji – Świadczenie Wspierające 2026 + Generator Odwołania do WZON</h1>
-    <p class="mt-4 text-lg text-slate-700 max-w-3xl">Wpisz oceny 32 czynności z decyzji WZON (albo przewidywane – przed komisją). Kalkulator policzy punkty dokładnie tak, jak przewiduje rozporządzenie, pokaże kwotę świadczenia, ile brakuje do kolejnego progu i które czynności warto zakwestionować. Na końcu przygotujesz wniosek o ponowne rozpatrzenie sprawy w PDF.</p>
-    <div class="mt-6 flex flex-wrap gap-2 text-sm">
-      <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 ring-1 ring-teal-200 font-semibold">Od 1.01.2026: świadczenie już od 70 pkt</span>
-      <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 ring-1 ring-teal-200 font-semibold">Renta socjalna od 1.03.2026: 1978,49 zł</span>
-      <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 ring-1 ring-teal-200 font-semibold">Bez kryterium dochodowego</span>
+<header class="hero">
+  <div class="wrap py-10 md:py-16">
+    <p class="eyebrow">Świadczenie wspierające 2026 · ZUS · WZON</p>
+    <h1 class="mt-3"><span class="block hero-title">Kalkulator Punktów WZON</span> <span class="block hero-sub">(32 Czynności → Top 25) i Audytor Decyzji – Świadczenie Wspierające 2026 + Generator Odwołania do WZON</span></h1>
+    <p class="mt-5 hero-lead">Policz punkty WZON i&nbsp;przygotuj wniosek o&nbsp;ponowne rozpatrzenie sprawy. Bezpłatnie, w&nbsp;kilka minut, bez wysyłania danych.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 no-print">
+      <a href="#kalkulator" class="btn-primary">Policz punkty WZON</a>
+      <a href="#odwolanie" class="link-strong">Przygotuj wniosek do WZON →</a>
     </div>
-    <nav class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 no-print" aria-label="Moduły">
-      <a href="#kalkulator" class="block p-4 rounded-xl bg-teal-700 text-white hover:bg-teal-800 shadow-sm"><span class="block text-xs uppercase opacity-80">Moduł A</span><span class="font-bold">Kalkulator i audytor decyzji</span></a>
-      <a href="#opiekun" class="block p-4 rounded-xl bg-white ring-1 ring-slate-300 hover:ring-teal-600"><span class="block text-xs uppercase text-slate-500">Moduł B</span><span class="font-bold">Opiekun: wspierające vs pielęgnacyjne</span></a>
-      <a href="#odwolanie" class="block p-4 rounded-xl bg-white ring-1 ring-slate-300 hover:ring-teal-600"><span class="block text-xs uppercase text-slate-500">Moduł C</span><span class="font-bold">Wniosek do WZON + dzienniczek (PDF)</span></a>
+    <ul class="mt-8 facts" aria-label="Najważniejsze informacje">
+      <li><strong>od 70 pkt</strong> świadczenie od 1.01.2026</li>
+      <li><strong>792–4353 zł</strong> miesięcznie (od 1.03.2026)</li>
+      <li><strong>bez kryterium</strong> dochodowego</li>
+    </ul>
+    <nav class="mt-10 modules no-print" aria-label="Moduły">
+      <a href="#kalkulator"><span class="mod-k">A</span><span>Kalkulator i audytor decyzji</span></a>
+      <a href="#opiekun"><span class="mod-k">B</span><span>Opiekun: wspierające czy pielęgnacyjne</span></a>
+      <a href="#odwolanie"><span class="mod-k">C</span><span>Wniosek do WZON i dzienniczek (PDF)</span></a>
     </nav>
   </div>
 </header>
 
-<main class="max-w-7xl mx-auto px-4 py-8 space-y-10">
+<main class="wrap py-10 space-y-10">
 
 <noscript><p class="p-4 rounded-xl bg-amber-100 text-amber-900 font-semibold">Kalkulator wymaga włączonej obsługi JavaScript w przeglądarce.</p></noscript>
 
@@ -221,7 +224,7 @@
 
   <div class="mt-6 grid lg:grid-cols-[minmax(0,1fr)_20rem] gap-6 items-start">
     <div>
-      <div class="max-md:hidden grid md:grid-cols-[2.5rem_minmax(0,1fr)_15.5rem_15.5rem] gap-3 px-3 pb-2 text-xs font-bold uppercase text-slate-500" id="tableHead">
+      <div class="max-md:hidden grid md:grid-cols-[2.5rem_minmax(0,1fr)_14rem_14rem] gap-3 px-3 pb-2 text-xs font-bold uppercase text-slate-500" id="tableHead">
         <span>Lp.</span><span>Czynność</span><span id="colDecHead">Ocena w decyzji WZON</span><span id="colMineHead">Twoja ocena (rzeczywista)</span>
       </div>
       <p id="fillInfo" class="text-sm text-slate-600 mb-2" aria-live="polite"></p>
@@ -315,9 +318,6 @@
   <div id="bResult" class="mt-6" aria-live="polite"></div>
   <ul id="bWarnings" class="mt-4 space-y-2 text-sm"></ul>
 </section>
-
-<!-- BANER PARTNERSKI -->
-<aside id="partnerBanner" class="hc-card rounded-2xl bg-indigo-700 bg-linear-to-r from-indigo-700 to-teal-700 text-white p-5 md:p-7 no-print" aria-label="Partner serwisu"></aside>
 
 <!-- MODUŁ C -->
 <section id="odwolanie" class="hc-card bg-white rounded-2xl ring-1 ring-slate-200 p-5 md:p-8" aria-labelledby="h-c">
@@ -476,26 +476,34 @@
 
 </main>
 
-<footer class="bg-slate-900 text-slate-300 mt-10">
-  <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+<aside class="wrap mt-12 no-print" aria-labelledby="h-coop">
+  <div class="coop">
+    <h2 id="h-coop" class="text-lg font-semibold">Współpraca</h2>
+    <p class="mt-1 text-slate-700">Prowadzisz kancelarię lub organizację pomagającą osobom z niepełnosprawnościami? Napisz.</p>
+    <a href="/kontakt.html" class="mt-3 inline-flex link-strong">Napisz do nas →</a>
+  </div>
+</aside>
+
+<footer class="site-footer mt-12">
+  <div class="wrap py-10 grid md:grid-cols-3 gap-8 text-base">
     <div>
-      <p class="font-bold text-white">Podstawa prawna i źródła</p>
-      <ul class="mt-2 space-y-1">
-        <li><a class="underline" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002581" rel="noopener" target="_blank">Rozporządzenie MRiPS z 23.11.2023 r. w sprawie ustalania poziomu potrzeby wsparcia (Dz.U. 2023 poz. 2581)</a></li>
-        <li><a class="underline" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230001429" rel="noopener" target="_blank">Ustawa z 7.07.2023 r. o świadczeniu wspierającym (Dz.U. 2023 poz. 1429)</a></li>
-        <li><a class="underline" href="https://www.gov.pl/web/rodzina/swiadczenie-wspierajace" rel="noopener" target="_blank">gov.pl – Świadczenie wspierające</a></li>
-        <li><a class="underline" href="https://www.zus.pl/" rel="noopener" target="_blank">ZUS – zus.pl</a></li>
+      <p class="font-semibold text-slate-900">Podstawa prawna i źródła</p>
+      <ul class="mt-2 space-y-2">
+        <li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002581" rel="noopener" target="_blank">Rozporządzenie MRiPS z 23.11.2023 r. w sprawie ustalania poziomu potrzeby wsparcia (Dz.U. 2023 poz. 2581)</a></li>
+        <li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230001429" rel="noopener" target="_blank">Ustawa z 7.07.2023 r. o świadczeniu wspierającym (Dz.U. 2023 poz. 1429)</a></li>
+        <li><a href="https://www.gov.pl/web/rodzina/swiadczenie-wspierajace" rel="noopener" target="_blank">gov.pl – Świadczenie wspierające</a></li>
+        <li><a href="https://www.zus.pl/" rel="noopener" target="_blank">ZUS – zus.pl</a></li>
       </ul>
     </div>
     <div>
-      <p class="font-bold text-white">Ważne</p>
+      <p class="font-semibold text-slate-900">Ważne</p>
       <p class="mt-2">Serwis niezależny – niepowiązany z WZON, ZUS ani administracją rządową. Kalkulator ma charakter informacyjny i nie stanowi porady prawnej. Ostateczną liczbę punktów ustala WZON, a kwotę świadczenia – ZUS. Stan prawny i kwoty: październik 2026 r. (kwoty obowiązują 1.03.2026–28.02.2027).</p>
-      <p class="mt-3">© 2026 Kalkulator Punktów WZON. Wszelkie prawa zastrzeżone. Kopiowanie serwisu lub jego treści bez zgody jest zabronione.</p>
+      <p class="mt-3">© 2026 Kalkulator Punktów WZON · punktywzon.pl. Wszelkie prawa zastrzeżone.</p>
     </div>
     <div>
-      <p class="font-bold text-white">Prywatność</p>
+      <p class="font-semibold text-slate-900">Prywatność</p>
       <p class="mt-2">Strona nie używa plików cookies ani narzędzi analitycznych i nie wysyła wpisanych danych. Wpisy są przechowywane tylko w tej karcie przeglądarki (sessionStorage) i znikają po jej zamknięciu; na stałe – wyłącznie po zaznaczeniu „Zapamiętaj na tym urządzeniu”. PESEL nie jest zapisywany na stałe. Płatność za PDF obsługuje zewnętrzny operator (Stripe).</p>
-      <p class="mt-3 flex flex-wrap gap-4"><button type="button" data-open="dlgTerms" class="underline hover:text-white">Regulamin</button><button type="button" data-open="dlgPrivacy" class="underline hover:text-white">Polityka prywatności</button><a data-contact class="underline hover:text-white" href="#">Kontakt</a></p>
+      <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1"><button type="button" data-open="dlgTerms" class="footer-link">Regulamin</button><button type="button" data-open="dlgPrivacy" class="footer-link">Polityka prywatności</button><a class="footer-link" href="/kontakt.html">Kontakt / Reklama</a></p>
       <p class="mt-3" id="footerContact"></p>
     </div>
   </div>
