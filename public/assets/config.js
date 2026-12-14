@@ -29,6 +29,17 @@ window.WZON_CONFIG = Object.freeze({
     nip: ''
   }),
 
+  // Reklama afiliacyjna (Awin) – JEDYNE miejsce z linkiem i obrazkiem. Pokazywana pod wynikiem kalkulatora,
+  // oznaczona „Reklama”. Puste href/img = brak reklamy. Dozwolony tylko host www.awin1.com (https).
+  affiliate: Object.freeze({
+    name: 'Ominimo PL',
+    href: 'https://www.awin1.com/cread.php?s=5004190&v=131728&q=624298&r=3171679',
+    img: 'https://www.awin1.com/cshow.php?s=5004190&v=131728&q=624298&r=3171679',
+    alt: 'Ominimo: sprawdź cenę OC online',
+    width: 1200,
+    height: 1200
+  }),
+
   // Kancelaria partnerska (baner oznaczony jako reklama). Puste = neutralne „Miejsce dla partnera”.
   partner: Object.freeze({
     name: '',                  // np. 'Kancelaria Radcy Prawnego Jan Nowak'

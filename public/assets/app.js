@@ -30,7 +30,9 @@ function safePhone(p) {
   return /^\+?[0-9 ]{9,16}$/.test(s) ? s : '';
 }
 function safeText(t, max) { return String(t || '').slice(0, max); }
-const SELLER = CONFIG.seller || {}, PARTNER = CONFIG.partner || {};
+const SELLER = CONFIG.seller || {}, PARTNER = CONFIG.partner || {}, AFF = CONFIG.affiliate || {};
+// Reklama afiliacyjna: wyłącznie https://www.awin1.com
+function safeAwin(u) { const h = safeHttpsUrl(u); try { return h && new URL(h).hostname === 'www.awin1.com' ? h : ''; } catch (e) { return ''; } }
 const SAFE = Object.freeze({
   siteName: safeText(CONFIG.siteName || 'Kalkulator Punktów WZON', 80),
   price: Number.isFinite(+CONFIG.price) && +CONFIG.price > 0 ? +CONFIG.price : 19.99,
@@ -44,6 +46,13 @@ const SAFE = Object.freeze({
     url: safeHttpsUrl(PARTNER.url),
     phone: safePhone(PARTNER.phone),
     pitch: safeText(PARTNER.pitch, 200)
+  }),
+  affiliate: Object.freeze({
+    href: safeAwin(AFF.href),
+    img: safeAwin(AFF.img),
+    alt: safeText(AFF.alt, 120),
+    width: Number.isInteger(AFF.width) && AFF.width > 0 ? AFF.width : 1200,
+    height: Number.isInteger(AFF.height) && AFF.height > 0 ? AFF.height : 1200
   }),
   siteHost: (() => { try { return new URL(CONFIG.siteUrl).hostname; } catch (e) { return ''; } })()
 });
@@ -1201,6 +1210,29 @@ function applyConfigText() {
   });
   document.querySelectorAll('[data-contact]').forEach(a => { a.href = SAFE.contactEmail ? `mailto:${SAFE.contactEmail}` : '#'; });
 }
+// Jedna reklama graficzna pod wynikiem (oznaczona „Reklama”, rel=sponsored, bez wyskakujących okien).
+// Budowana przez DOM (bez innerHTML); pokazywana dopiero, gdy jest wynik kalkulatora.
+function renderAffiliate() {
+  const slot = document.getElementById('adSlot');
+  const a = SAFE.affiliate;
+  if (!slot) return;
+  const hasResult = state.dec.some(c => c !== '');
+  if (!a.href || !a.img || !hasResult) { slot.hidden = true; return; }
+  slot.hidden = false;
+  if (slot.dataset.ready) return;
+  const label = document.createElement('p');
+  label.className = 'ad-label';
+  label.textContent = 'Reklama';
+  const link = document.createElement('a');
+  link.href = a.href; link.target = '_blank'; link.rel = 'sponsored noopener';
+  link.className = 'ad-link';
+  const img = document.createElement('img');
+  img.src = a.img; img.alt = a.alt; img.width = a.width; img.height = a.height;
+  img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'strict-origin-when-cross-origin';
+  link.append(img);
+  slot.replaceChildren(label, link);
+  slot.dataset.ready = '1';
+}
 function renderPartner() {
   const p = SAFE.partner, el = document.getElementById('partnerBanner');
   if (!el) { /* brak boksu partnera na stronie (tylko stopka „Współpraca”) */ }
@@ -1230,6 +1262,7 @@ function updateAll() {
   const dSc = scoreOf(decMilli()), mSc = scoreOf(mineMilli());
   updateRowsUI(dSc, mSc);
   renderResults(dSc, mSc);
+  renderAffiliate();
   renderRanking(dSc);
   renderPotential(dSc, mSc);
   renderB(dSc, mSc);
