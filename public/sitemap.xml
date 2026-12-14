@@ -2,14 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://punktywzon.pl/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://punktywzon.pl/kontakt.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://punktywzon.pl/jak-przygotowac-sie-do-oceny-wzon</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://punktywzon.pl/kontakt</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://punktywzon.pl/odwolanie-od-decyzji-wzon</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://punktywzon.pl/polityka-prywatnosci</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://punktywzon.pl/punkty-i-kwoty-2026</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

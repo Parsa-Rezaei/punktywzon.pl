@@ -4,8 +4,7 @@
 @import "tailwindcss" source(none);
 @source "../public/index.html";
 @source "../public/assets/app.js";
-@source "../public/kontakt.html";
-@source "../public/404.html";
+@source "../public/*.html";
 
 @theme {
   /* Jeden spokojny akcent: teal/emerald/sky/indigo z app.js mapowane na tę samą skalę */
@@ -28,6 +27,7 @@ dialog { margin: auto; }
 .hidden { display: none !important; }
 h1, h2, h3 { color: #0b1220; letter-spacing: -0.01em; line-height: 1.25; }
 a { color: var(--color-accent); text-underline-offset: 3px; }
+main p a, main li > a:not(.block), main details a { text-decoration: underline; }
 :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; border-radius: 6px; }
 select, input, textarea { font-size: 1rem; }
 select, input:not([type=checkbox]):not([type=radio]), textarea, button { min-height: 44px; }
@@ -46,7 +46,7 @@ dialog::backdrop { background: rgba(15, 23, 42, .5); }
 .hero { background: #fff; border-bottom: 1px solid #e5e7eb; }
 .eyebrow { font-size: .85rem; font-weight: 600; color: var(--color-accent); letter-spacing: .02em; }
 .hero-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
-.hero-sub { margin-top: .5rem; font-size: 1.05rem; font-weight: 500; color: #374151; line-height: 1.45; max-width: 46rem; }
+.hero-sub { margin-top: .5rem; font-size: 1rem; font-weight: 500; color: #374151; line-height: 1.45; max-width: 46rem; }
 @media (min-width: 768px) { .hero-title { font-size: 3rem; } .hero-sub { font-size: 1.2rem; } }
 .hero-lead { font-size: 1.15rem; color: #1f2937; max-width: 40rem; }
 .btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .75rem 1.6rem; border-radius: .75rem; background: var(--color-accent); color: #fff; font-weight: 700; font-size: 1.05rem; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.08); }

@@ -85,7 +85,7 @@ const ACTIVITIES = [
   'Koncentrowanie się na czynności',
   'Korzystanie z urządzeń i technologii informacyjno-komunikacyjnych',
   'Mycie i osuszanie całego ciała',
-  'Mycie rąk i twarzy',
+  'Mycie i osuszanie rąk i twarzy',
   'Pielęgnowanie poszczególnych części ciała',
   'Troska o własne zdrowie',
   'Korzystanie z toalety',
@@ -716,7 +716,9 @@ function renderDeadlines(dSc) {
   const dl = appealDeadline(delivery);
   const left = Math.round((dl - todayLocal()) / 86400000);
   const final = addDays(dl, 1);
-  const zusEnd = addMonthsClamp(final, 3);
+  // Art. 26 ust. 2 ustawy o świadczeniu wspierającym: 3 miesiące liczone od dnia WYDANIA decyzji
+  const issued = parseDate(document.getElementById('cDecisionDate').value);
+  const zusEnd = issued ? addMonthsClamp(issued, 3) : null;
   let status;
   if (left > 1) status = `<p class="mt-2 text-sm font-semibold">Zostało ${left} dni.</p>`;
   else if (left === 1) status = `<p class="mt-2 text-sm font-semibold">Termin upływa jutro!</p>`;
@@ -728,8 +730,10 @@ function renderDeadlines(dSc) {
     <hr class="my-3 border-rose-200">
     <h3 class="font-bold text-base">Wniosek do ZUS (SWN)</h3>
     ${pts >= 70
-      ? `<p class="mt-1 text-sm">Jeżeli <strong>nie</strong> złożysz wniosku do WZON, decyzja stanie się ostateczna po upływie terminu (orientacyjnie ${fmtDateShort(final)}). Według ZUS masz wtedy 3 miesiące – orientacyjnie do <strong>${fmtDateShort(zusEnd)}</strong> – aby złożyć elektroniczny wniosek z wyrównaniem.</p>
-         <p class="mt-1 text-xs text-slate-700">Jeżeli złożysz wniosek o ponowne rozpatrzenie, ZUS przyjmie wniosek dopiero po nowej, ostatecznej decyzji – 3 miesiące liczą się od niej. Nie zwlekaj do ostatniego dnia.</p>`
+      ? `<p class="mt-1 text-sm">${zusEnd
+          ? `Wyrównanie od miesiąca złożenia wniosku do WZON zachowasz, jeśli wniosek do ZUS złożysz w ciągu 3 miesięcy od dnia <strong>wydania</strong> decyzji – czyli do <strong>${fmtDateShort(zusEnd)}</strong> (art. 26 ust. 2 ustawy o świadczeniu wspierającym).`
+          : 'Wpisz datę wydania decyzji – 3 miesiące na wniosek do ZUS z wyrównaniem liczą się od dnia jej <strong>wydania</strong> (art. 26 ust. 2 ustawy o świadczeniu wspierającym).'}</p>
+         <p class="mt-1 text-xs text-slate-700">ZUS przyjmuje wniosek najwcześniej w miesiącu, w którym decyzja stała się ostateczna (bez wniosku do WZON – orientacyjnie ${fmtDateShort(final)}). Jeżeli złożysz wniosek o ponowne rozpatrzenie, liczy się data wydania nowej decyzji. Nie zwlekaj do ostatniego dnia.</p>`
       : `<p class="mt-1 text-sm">Decyzja poniżej 70 pkt nie daje prawa do świadczenia wspierającego – wniosek do ZUS ma sens dopiero po uzyskaniu co najmniej 70 pkt.</p>`}`;
 }
 
@@ -901,7 +905,7 @@ function buildAppealDoc(d) {
   content.push({ ol: asks, margin: [0, 0, 0, 12] });
 
   content.push({ text: 'UZASADNIENIE', style: 'h2' });
-  content.push({ text: 'Zgodnie z rozporządzeniem Ministra Rodziny i Polityki Społecznej z dnia 23 listopada 2023 r. w sprawie ustalania poziomu potrzeby wsparcia (Dz.U. z 2023 r. poz. 2581) wartość punktową każdej z 32 czynności ustala się jako iloczyn współczynnika zdolności do samodzielnego wykonywania czynności, współczynnika rodzaju wymaganego wsparcia, współczynnika częstotliwości wymaganego wsparcia oraz wagi czynności, a poziom potrzeby wsparcia stanowi suma 25 najwyższych wartości, zaokrąglona w górę do pełnego punktu. Ocena rodzaju i częstotliwości wsparcia przyjęta w decyzji nie odpowiada rzeczywistej sytuacji osoby zainteresowanej.', margin: [0, 0, 0, 10] });
+  content.push({ text: 'Zgodnie z rozporządzeniem Ministra Rodziny i Polityki Społecznej z dnia 23 listopada 2023 r. w sprawie ustalania poziomu potrzeby wsparcia (Dz.U. z 2023 r. poz. 2581, § 11 ust. 9 i 11) wartość punktową każdej z 32 czynności ustala się jako iloczyn współczynnika zdolności do samodzielnego wykonywania czynności, współczynnika rodzaju wymaganego wsparcia, współczynnika częstotliwości wymaganego wsparcia oraz wagi czynności, a poziom potrzeby wsparcia stanowi suma 25 najwyższych wartości, zaokrąglona w górę do pełnego punktu. Ocena rodzaju i częstotliwości wsparcia przyjęta w decyzji nie odpowiada rzeczywistej sytuacji osoby zainteresowanej.', margin: [0, 0, 0, 10] });
 
   if (d.claims.length) {
     const body = [[{ text: 'Lp.', style: 'th' }, { text: 'Czynność', style: 'th' }, { text: 'Ocena w decyzji', style: 'th' }, { text: 'Ocena prawidłowa', style: 'th' }, { text: 'Różnica', style: 'th' }]];

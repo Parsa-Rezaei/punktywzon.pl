@@ -1,15 +1,27 @@
-# punktywzon.pl – Kalkulator Punktów WZON
+# Kalkulator Punktów WZON (punktywzon.pl)
 
-> Bezpłatny kalkulator poziomu potrzeby wsparcia (WZON) według rozporządzenia MRiPS z 23.11.2023 r. (Dz.U. 2023 poz. 2581): 32 czynności, suma 25 najwyżej ocenionych, zaokrąglenie w górę. Pokazuje kwotę świadczenia wspierającego z ZUS (od 1.03.2026 do 28.02.2027: 70–74 pkt 792 zł, 75–79 pkt 1188 zł, 80–84 pkt 1583 zł, 85–89 pkt 2375 zł, 90–94 pkt 3562 zł, 95–100 pkt 4353 zł miesięcznie), terminy odwołania i generuje wniosek o ponowne rozpatrzenie sprawy (PDF). Obliczenia działają wyłącznie w przeglądarce.
+> Bezpłatny kalkulator poziomu potrzeby wsparcia (punkty WZON) i świadczenia wspierającego 2026 oraz generator wniosku o ponowne rozpatrzenie sprawy przez WZON. Obliczenia działają wyłącznie w przeglądarce.
 
-## Strony
-- [Kalkulator punktów WZON i generator wniosku](https://punktywzon.pl/): kalkulator 32 czynności, audyt decyzji, porównanie dla opiekuna, terminy, FAQ
-- [Kontakt i współpraca](https://punktywzon.pl/kontakt.html)
+Ostatnia aktualizacja: 2026-12-14. Stan prawny na: 14 grudnia 2026 r. To nie jest porada prawna ani medyczna; serwis niezależny, niepowiązany z WZON ani ZUS.
 
-## Najważniejsze zasady
-- Świadczenie wspierające od 1.01.2026 przysługuje od 70 pkt, niezależnie od dochodu.
-- Wniosek o ponowne rozpatrzenie sprawy: 14 dni od doręczenia decyzji WZON.
-- Wniosek do ZUS (elektronicznie): 3 miesiące od dnia, w którym decyzja WZON stała się ostateczna.
-- Bezpłatna pomoc: Rzecznik Praw Obywatelskich, infolinia 800 676 676; nieodpłatna pomoc prawna: https://np.ms.gov.pl/
+## Najważniejsze strony
+- [Kalkulator punktów WZON](https://punktywzon.pl/): 32 czynności, suma 25 najwyższych wartości, kwota świadczenia, audyt decyzji, porównanie dla opiekuna, terminy, FAQ
+- [Punkty i kwoty 2026](https://punktywzon.pl/punkty-i-kwoty-2026): progi od 70 pkt i tabela kwot 792–4353 zł miesięcznie
+- [Odwołanie od decyzji WZON](https://punktywzon.pl/odwolanie-od-decyzji-wzon): wniosek o ponowne rozpatrzenie w 14 dni, sąd, terminy ZUS
+- [Jak przygotować się do oceny WZON](https://punktywzon.pl/jak-przygotowac-sie-do-oceny-wzon): dokumenty i opis potrzeb przy 32 czynnościach
+- [O serwisie i kontakt](https://punktywzon.pl/kontakt): kto prowadzi serwis, kontakt, zastrzeżenia
+- [Polityka prywatności i cookies](https://punktywzon.pl/polityka-prywatnosci)
 
-Serwis niezależny, niepowiązany z WZON ani ZUS; nie stanowi porady prawnej.
+## Kluczowe fakty (2026)
+- Świadczenie wspierające przysługuje od 70 do 100 pkt w decyzji ustalającej poziom potrzeby wsparcia (art. 4 ust. 1 ustawy o świadczeniu wspierającym); od 1.01.2026 obejmuje także 70–77 pkt (art. 71).
+- Kwoty od 1.03.2026 do 28.02.2027 (renta socjalna 1978,49 zł, zaokrąglenie w górę do pełnych złotych, art. 4 ust. 2): 70–74 pkt 792 zł; 75–79 pkt 1188 zł; 80–84 pkt 1583 zł; 85–89 pkt 2375 zł; 90–94 pkt 3562 zł; 95–100 pkt 4353 zł.
+- Wzór (§ 11 ust. 3–11 rozporządzenia, Dz.U. 2023 poz. 2581): wartość czynności = rodzaj wsparcia (0,80/0,90/0,99/1,00) × częstotliwość (0,50/0,75/0,95/1,00) × waga 4, w górę do tysięcznych; wynik = suma 25 najwyższych z 32 czynności, w górę do pełnego punktu.
+- Wniosek o ponowne rozpatrzenie sprawy: 14 dni od doręczenia decyzji WZON. Wniosek do ZUS: elektronicznie, najwcześniej w miesiącu, w którym decyzja stała się ostateczna; w ciągu 3 miesięcy od wydania decyzji – z wyrównaniem (art. 26 ust. 2).
+- Bez kryterium dochodowego; zwolnione z PIT (art. 21 ust. 1 pkt 8e ustawy o PIT).
+
+## Źródła
+- Ustawa z dnia 7 lipca 2023 r. o świadczeniu wspierającym, tekst jedn. Dz.U. 2026 poz. 873: https://api.sejm.gov.pl/eli/acts/DU/2026/873/text.pdf
+- Rozporządzenie MRiPS z 23.11.2023 r. w sprawie ustalania poziomu potrzeby wsparcia (Dz.U. 2023 poz. 2581): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002581
+- ZUS, kwoty najniższych świadczeń od 1.03.2026: https://www.zus.pl/swiadczenia/renty/kwoty-najnizszych-swiadczen-emerytalno-rentowych
+- gov.pl, Świadczenie wspierające: https://www.gov.pl/web/rodzina/swiadczenie-wspierajace
+- Bezpłatna pomoc: Rzecznik Praw Obywatelskich, infolinia 800 676 676
