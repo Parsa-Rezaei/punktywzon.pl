@@ -73,12 +73,14 @@ test('robots.txt i llms.txt', () => {
   assert.match(l, /Ostatnia aktualizacja: \d{4}-\d{2}-\d{2}/);
 });
 
-test('brak szablonowych placeholderów i fałszywych „brak cookies” (reklama Awin ustawia cookie)', () => {
+test('brak szablonowych placeholderów i fałszywych „brak cookies” (reklama usunięta)', () => {
   const bad = /\[imię i nazwisko[^\]]*\]|\[adres\]|\[e-mail\]|\[uzupełnij[^\]]*\]|TWOJA-DOMENA|Wzór regulaminu|Wzór polityki/;
   for (const f of readdirSync(PUB).filter(x => x.endsWith('.html'))) {
     const h = read(f);
     assert.doesNotMatch(h, bad, f);
     assert.doesNotMatch(h, /brak cookies|Strona nie używa (plików )?cookies/i, f);
   }
-  assert.match(read('polityka-prywatnosci.html'), /awin1\.com/);
+  for (const f of readdirSync(PUB).filter(x => x.endsWith('.html'))) assert.doesNotMatch(read(f), /awin/i, f);
+  assert.doesNotMatch(readFileSync(join(PUB, '_headers'), 'utf8'), /awin/i);
+  assert.doesNotMatch(readFileSync(join(PUB, 'assets', 'config.js'), 'utf8'), /awin|affiliate/i);
 });

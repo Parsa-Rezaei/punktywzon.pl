@@ -76,8 +76,7 @@ async function newPage(browser, opts = {}) {
   page.external = [];
   page.on('pageerror', e => page.errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error' && !m.text().includes('Cross-Origin-Opener-Policy header has been ignored')) page.errors.push(m.text()); });
-  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|wzon\.test)(:\d+)?\/|data:|blob:|https:\/\/buy\.stripe\.com\/|https:\/\/www\.awin1\.com\/cshow\.php)/.test(u)) page.external.push(u); }); // buy.stripe.com = nawigacja do płatności; awin1.com/cshow = obrazek reklamy (dozwolony w CSP img-src)
-  page.route('https://www.awin1.com/**', r => r.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64') }));
+  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|wzon\.test)(:\d+)?\/|data:|blob:|https:\/\/buy\.stripe\.com\/)/.test(u)) page.external.push(u); }); // buy.stripe.com = nawigacja do płatności
   await mockVerify(page);
   return { context, page };
 }
@@ -127,17 +126,7 @@ const overlayVisible = page => page.$eval('#paywallOverlay', e => !e.hidden);
   const diary = await pdfText(dl, 'dzienniczek.pdf');
   check('Dzienniczek opieki stays free on real domain (9 pages, Polish chars)', diary.pages === 9 && diary.txt.includes('DZIENNICZEK OPIEKI OSOBY NIESAMODZIELNEJ') && diary.txt.includes('Częściowe'), diary.pages);
   check('coop box: quiet link to /kontakt, no affiliate box', await page.evaluate(() => !document.getElementById('partnerBanner') && !!document.querySelector('#h-coop') && document.querySelector('a[href="/kontakt"]') !== null));
-  {
-    const ad = await page.evaluate(() => { const s = document.getElementById('adSlot'); const a = s && s.querySelector('a'); const img = a && a.querySelector('img');
-      const res = document.getElementById('resultBox');
-      return { hidden: s ? s.hidden : null, label: s && s.querySelector('.ad-label') ? s.querySelector('.ad-label').textContent : '', href: a && a.getAttribute('href'), rel: a && a.rel, target: a && a.target,
-        src: img && img.getAttribute('src'), alt: img && img.alt, w: img && img.getAttribute('width'), h: img && img.getAttribute('height'), lazy: img && img.loading,
-        below: !!(s && res && (res.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)), inForm: !!(s && s.closest('form')) }; });
-    check('AD: one Awin picture ad below the result, labelled Reklama', ad.hidden === false && ad.label === 'Reklama' && ad.below && !ad.inForm, ad);
-    check('AD: rel=sponsored noopener, target _blank, lazy, width/height, alt', ad.rel === 'sponsored noopener' && ad.target === '_blank' && ad.lazy === 'lazy' && ad.w === '1200' && ad.h === '1200' && ad.alt === 'Ominimo: sprawdź cenę OC online', ad);
-    check('AD: link and image from config (awin1.com)', ad.href === 'https://www.awin1.com/cread.php?s=5004190&v=131728&q=624298&r=3171679' && ad.src === 'https://www.awin1.com/cshow.php?s=5004190&v=131728&q=624298&r=3171679', ad);
-    check('AD: exactly one ad on the page', await page.$$eval('#adSlot a', a => a.length) === 1);
-  }
+  check('NO affiliate banner: no adSlot, no awin1.com anywhere in the page', await page.evaluate(() => !document.getElementById('adSlot') && !document.documentElement.outerHTML.includes('awin1')));
   check('owner phone NOT on homepage', !(await page.content()).replace(/\s/g, '').includes('579139744'));
   check('RPO helpline 800 676 676 present', (await page.content()).includes('800 676 676'));
   check('no JS errors (calculator)', page.errors.length === 0, page.errors);

@@ -98,8 +98,3 @@ html.hc .row-top { outline: 3px solid #0f625c; }
 /* Zablokowany podgląd wniosku – szare paski zamiast treści (treść płatnego dokumentu nie trafia do strony) */
 .locked-bar { display: block; height: .7rem; border-radius: 999px; background: #cbd5e1; margin: .55rem 0; }
 .locked-bar.w-90 { width: 90%; } .locked-bar.w-75 { width: 75%; } .locked-bar.w-60 { width: 60%; } .locked-bar.w-40 { width: 40%; }
-/* Reklama afiliacyjna pod wynikiem – mała, wyraźnie oznaczona */
-.ad-slot { text-align: center; }
-.ad-label { font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: #4b5563; margin-bottom: .35rem; }
-.ad-link { display: inline-block; border-radius: .75rem; overflow: hidden; border: 1px solid #e5e7eb; }
-.ad-link img { display: block; width: 300px; max-width: 100%; height: auto; }
