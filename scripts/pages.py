@@ -289,13 +289,13 @@ KONTAKT = '''
 '''
 
 PRIV = '''
-  <p class="hero-lead mt-6">Kalkulator działa w Twojej przeglądarce. Wpisane dane – w tym informacje o zdrowiu i PESEL – nie są wysyłane do serwisu. Strona nie używa plików cookies ani narzędzi analitycznych.</p>
+  <p class="hero-lead mt-6">Kalkulator działa w Twojej przeglądarce. Wpisane dane – w tym informacje o zdrowiu i PESEL – nie są wysyłane do serwisu. Serwis sam nie używa plików cookies ani analityki; cookies może zapisać tylko reklama partnerska (Awin) i operator płatności (Stripe).</p>
   <h2>Administrator</h2>
   <p>Administratorem danych jest Mohammad Parsa Rezaei, ul. Politechniki 3B, pok. 717, 93-590 Łódź, e-mail: <a href="mailto:parsa.rezaei.2014@gmail.com">parsa.rezaei.2014@gmail.com</a>.</p>
   <h2>Dane w kalkulatorze i formularzach</h2>
   <p>Dane wpisywane do kalkulatora i generatora wniosku są przetwarzane wyłącznie lokalnie w Twojej przeglądarce i nie są przesyłane do administratora. Pliki PDF powstają na Twoim urządzeniu. Formularz jest przechowywany w pamięci bieżącej karty przeglądarki (sessionStorage) i usuwany po jej zamknięciu lub po kliknięciu „Usuń wszystkie dane". Na stałe (localStorage) – tylko po zaznaczeniu „Zapamiętaj na tym urządzeniu". PESEL nie jest zapisywany na stałe. Na czas płatności pełny formularz jest tymczasowo zapisywany w bieżącej karcie, aby po powrocie utworzyć PDF, i usuwany po jego pobraniu.</p>
   <h2>Pliki cookies i analityka</h2>
-  <p>Serwis sam nie ustawia plików cookies i nie używa narzędzi analitycznych ani pikseli reklamowych. Wyjątek stanowi reklama partnerska opisana niżej – jej obrazek pochodzi z serwera Awin. Pamięć przeglądarki (sessionStorage, localStorage) służy wyłącznie do działania kalkulatora na Twoim urządzeniu i możesz ją w każdej chwili wyczyścić.</p>
+  <p>Serwis sam nie ustawia plików cookies i nie używa narzędzi analitycznych ani pikseli reklamowych. Wyjątki: (1) reklama partnerska pod wynikiem – po jej wyświetleniu serwery awin1.com zapisują plik cookies (obserwowany: AWSESS), a po kliknięciu Awin i reklamodawca mogą zapisać dalsze; (2) strona płatności Stripe, na którą przechodzisz po kliknięciu „Zamawiam”. Są to odrębni administratorzy, a Twoje dane z kalkulatora nie są im przekazywane. Cookies możesz usunąć w ustawieniach przeglądarki.</p>
   <h2>Płatności</h2>
   <p>Płatność za PDF wniosku obsługuje zewnętrzny operator płatności Stripe, który przetwarza dane płatnicze jako odrębny administrator. Administrator otrzymuje od operatora dane transakcji (np. adres e-mail, kwotę, identyfikator płatności) w celu wykonania umowy (art. 6 ust. 1 lit. b RODO) oraz realizacji obowiązków podatkowych i rachunkowych (art. 6 ust. 1 lit. c RODO). W pamięci przeglądarki zapisywany jest wyłącznie losowy identyfikator zamówienia i identyfikator płatności – bez danych osobowych.</p>
   <h2>Reklama</h2>
@@ -324,7 +324,7 @@ if __name__ == '__main__':
          'Kto prowadzi punktywzon.pl, kontakt e-mail, reklama i współpraca dla kancelarii i organizacji. Serwis niezależny – to nie jest porada prawna ani medyczna.',
          'O serwisie i kontakt', KONTAKT, 'O serwisie i kontakt', 'AboutPage')
     page('/polityka-prywatnosci', 'Polityka prywatności i cookies – Kalkulator Punktów WZON',
-         'Polityka prywatności punktywzon.pl: obliczenia i dane o zdrowiu zostają w przeglądarce, brak cookies i analityki, płatności przez Stripe, Twoje prawa RODO.',
+         'Polityka prywatności punktywzon.pl: dane o zdrowiu zostają w przeglądarce, brak analityki, cookies tylko od reklamy Awin i płatności Stripe, prawa RODO.',
          'Polityka prywatności i informacja o cookies', PRIV, 'Polityka prywatności', 'WebPage')
     for g, b in [('G1', G1), ('G2', G2), ('G3', G3)]:
         print(g, words(b), 'słów')
