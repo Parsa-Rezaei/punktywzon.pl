@@ -28,169 +28,195 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="assets/app.css?v=20261214">
-<script src="assets/config.js?v=20261214" defer></script>
-<script src="assets/app.js?v=20261214" defer></script>
+<link rel="stylesheet" href="assets/app.css?v=20261223">
+<script src="assets/config.js?v=20261223" defer></script>
+<script src="assets/app.js?v=20261223" defer></script>
 
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "WebSite",
- "name": "Kalkulator Punktów WZON",
- "alternateName": "punktywzon.pl",
- "url": "https://punktywzon.pl/",
- "inLanguage": "pl-PL"
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Organization",
- "name": "Kalkulator Punktów WZON",
- "url": "https://punktywzon.pl/",
- "logo": "https://punktywzon.pl/icon-512.png",
- "contactPoint": {
-  "@type": "ContactPoint",
-  "contactType": "customer support",
-  "email": "parsa.rezaei.2014@gmail.com",
-  "url": "https://punktywzon.pl/kontakt",
-  "availableLanguage": "pl"
- }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "WebApplication",
- "name": "Kalkulator punktów WZON i generator wniosku do WZON",
- "url": "https://punktywzon.pl/",
- "applicationCategory": "FinanceApplication",
- "operatingSystem": "Dowolny (przeglądarka internetowa)",
- "inLanguage": "pl",
- "dateModified": "2026-12-14",
- "description": "Kalkulator poziomu potrzeby wsparcia według rozporządzenia Dz.U. 2023 poz. 2581 (32 czynności, suma 25 najwyższych wartości), kwota świadczenia wspierającego 2026, porównanie dla opiekuna, terminy i wniosek o ponowne rozpatrzenie sprawy w PDF.",
- "isAccessibleForFree": true,
- "offers": [
+ "@graph": [
   {
-   "@type": "Offer",
-   "name": "Kalkulator punktów WZON, porównanie dla opiekuna i dzienniczek opieki",
-   "price": "0",
-   "priceCurrency": "PLN"
-  },
-  {
-   "@type": "Offer",
-   "name": "Wniosek o ponowne rozpatrzenie sprawy przez WZON (PDF)",
-   "price": "19.99",
-   "priceCurrency": "PLN"
-  }
- ],
- "publisher": {
-  "@type": "Organization",
-  "name": "Kalkulator Punktów WZON",
-  "url": "https://punktywzon.pl/"
- }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Ile punktów trzeba mieć, żeby dostać świadczenie wspierające w 2026 roku?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Co najmniej 70 punktów w decyzji WZON o poziomie potrzeby wsparcia. Od 1 stycznia 2026 r. świadczenie przysługuje przy 70–100 pkt (art. 4 ust. 1 i art. 71 ustawy o świadczeniu wspierającym); w 2024 r. próg wynosił 87 pkt, w 2025 r. 78 pkt."
+   "@type": "Organization",
+   "@id": "https://punktywzon.pl/#organization",
+   "name": "Kalkulator Punktów WZON",
+   "url": "https://punktywzon.pl/",
+   "logo": "https://punktywzon.pl/icon-512.png",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "parsa.rezaei.2014@gmail.com",
+    "url": "https://punktywzon.pl/kontakt",
+    "availableLanguage": "pl"
    }
   },
   {
-   "@type": "Question",
-   "name": "Ile wynosi świadczenie wspierające w 2026 roku?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Od 1 marca 2026 r. do 28 lutego 2027 r.: 70–74 pkt – 792 zł, 75–79 pkt – 1188 zł, 80–84 pkt – 1583 zł, 85–89 pkt – 2375 zł, 90–94 pkt – 3562 zł, 95–100 pkt – 4353 zł miesięcznie. To 40–220% renty socjalnej (1978,49 zł), zaokrąglone w górę do pełnych złotych."
+   "@type": "WebSite",
+   "@id": "https://punktywzon.pl/#website",
+   "url": "https://punktywzon.pl/",
+   "name": "Kalkulator Punktów WZON",
+   "alternateName": "punktywzon.pl",
+   "inLanguage": "pl-PL",
+   "publisher": {
+    "@id": "https://punktywzon.pl/#organization"
    }
   },
   {
-   "@type": "Question",
-   "name": "Jak WZON liczy punkty poziomu potrzeby wsparcia?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Każda z 32 czynności dostaje wartość: rodzaj wsparcia (0,80 / 0,90 / 0,99 / 1,00) × częstotliwość (0,50 / 0,75 / 0,95 / 1,00) × waga 4, zaokrągloną w górę do tysięcznych. Wynik to suma 25 najwyższych wartości, zaokrąglona w górę do pełnego punktu (§ 11 ust. 9 i 11 rozporządzenia, Dz.U. 2023 poz. 2581)."
+   "@type": "WebPage",
+   "@id": "https://punktywzon.pl/#webpage",
+   "url": "https://punktywzon.pl/",
+   "name": "Kalkulator punktów WZON 2026 – świadczenie wspierające",
+   "inLanguage": "pl-PL",
+   "isPartOf": {
+    "@id": "https://punktywzon.pl/#website"
+   },
+   "dateModified": "2026-12-23",
+   "publisher": {
+    "@id": "https://punktywzon.pl/#organization"
    }
   },
   {
-   "@type": "Question",
-   "name": "Dlaczego liczy się tylko 25 z 32 czynności?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Tak stanowi § 11 ust. 11 rozporządzenia w sprawie ustalania poziomu potrzeby wsparcia. Siedem najniżej ocenionych czynności nie wpływa na wynik, dlatego w odwołaniu warto skupić się na czynnościach, których podwyższenie zmieni sumę 25 najwyższych wartości."
+   "@id": "https://punktywzon.pl/#webapp",
+   "@type": "WebApplication",
+   "name": "Kalkulator punktów WZON i generator wniosku do WZON",
+   "url": "https://punktywzon.pl/",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Dowolny (przeglądarka internetowa)",
+   "inLanguage": "pl",
+   "dateModified": "2026-12-23",
+   "description": "Kalkulator poziomu potrzeby wsparcia według rozporządzenia Dz.U. 2023 poz. 2581 (32 czynności, suma 25 najwyższych wartości), kwota świadczenia wspierającego 2026, porównanie dla opiekuna, terminy i wniosek o ponowne rozpatrzenie sprawy w PDF.",
+   "isAccessibleForFree": true,
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Kalkulator punktów WZON, porównanie dla opiekuna i dzienniczek opieki",
+     "price": "0",
+     "priceCurrency": "PLN"
+    },
+    {
+     "@type": "Offer",
+     "name": "Wniosek o ponowne rozpatrzenie sprawy przez WZON (PDF)",
+     "price": "19.99",
+     "priceCurrency": "PLN"
+    }
+   ],
+   "publisher": {
+    "@id": "https://punktywzon.pl/#organization"
    }
   },
   {
-   "@type": "Question",
-   "name": "Czy świadczenie wspierające zależy od dochodu i czy jest opodatkowane?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Nie zależy od dochodu i nie jest opodatkowane. Świadczenie przysługuje bez kryterium dochodowego, a zwolnienie z podatku przewiduje art. 21 ust. 1 pkt 8e ustawy o podatku dochodowym od osób fizycznych."
-   }
+   "@type": "BreadcrumbList",
+   "@id": "https://punktywzon.pl/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Kalkulator Punktów WZON",
+     "item": "https://punktywzon.pl/"
+    }
+   ]
   },
   {
-   "@type": "Question",
-   "name": "Ile mam czasu na odwołanie od decyzji WZON?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "14 dni od doręczenia decyzji na wniosek o ponowne rozpatrzenie sprawy, składany do tego samego WZON. Od decyzji wydanej po ponownym rozpatrzeniu przysługuje odwołanie do sądu pracy i ubezpieczeń społecznych w terminie miesiąca, za pośrednictwem WZON. Zawsze sprawdź pouczenie w decyzji."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Kiedy złożyć wniosek o świadczenie wspierające do ZUS?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Najwcześniej w miesiącu, w którym decyzja WZON stała się ostateczna, i najlepiej w ciągu 3 miesięcy od dnia jej wydania – wtedy świadczenie przysługuje od miesiąca złożenia wniosku do WZON (art. 26 ust. 2 ustawy). Wniosek składa się wyłącznie elektronicznie: przez PUE/eZUS, Emp@tia lub bankowość elektroniczną."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Czy można pobierać świadczenie wspierające i świadczenie pielęgnacyjne jednocześnie?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Nie. Opiekun nie może pobierać świadczenia pielęgnacyjnego, specjalnego zasiłku opiekuńczego ani zasiłku dla opiekuna za ten sam okres, w którym osoba z niepełnosprawnością pobiera świadczenie wspierające. Świadczenie pielęgnacyjne wynosi w 2026 r. 3386 zł miesięcznie."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Czy WZON może obniżyć punkty po wniosku o ponowne rozpatrzenie?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Co do zasady nie. Obowiązuje zakaz orzekania na niekorzyść strony (art. 139 w związku z art. 127 § 3 Kodeksu postępowania administracyjnego). Wyjątkiem jest decyzja, która rażąco narusza prawo lub rażąco narusza interes społeczny."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Czy świadczenie wspierające przysługuje w domu pomocy społecznej?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Nie. Świadczenie nie przysługuje m.in. w czasie pobytu w domu pomocy społecznej, zakładzie opiekuńczo-leczniczym, zakładzie pielęgnacyjno-opiekuńczym lub innej placówce zapewniającej całodobową opiekę (art. 5 pkt 1 ustawy o świadczeniu wspierającym)."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Jak przygotować się do oceny WZON?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Zabierz posiadane orzeczenie, aktualną dokumentację medyczną i opisz konkretnie, w czym i jak często potrzebna jest pomoc przy 32 czynnościach. Najlepiej, by na ocenie była osoba, która na co dzień opiekuje się osobą z niepełnosprawnością."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Czy kalkulator wysyła moje dane?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Nie. Wszystkie obliczenia i dokumenty PDF powstają wyłącznie w Twojej przeglądarce. Serwis sam nie używa cookies ani analityki, a wpisane dane nie są nigdzie wysyłane. Cookies może zapisać wyłącznie operator płatności (Stripe) na własnej stronie płatności, na którą przechodzisz po kliknięciu „Zamawiam”. Dane możesz w każdej chwili usunąć przyciskiem „Usuń wszystkie dane”."
-   }
+   "@type": "FAQPage",
+   "@id": "https://punktywzon.pl/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Ile punktów trzeba mieć, żeby dostać świadczenie wspierające w 2026 roku?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Co najmniej 70 punktów w decyzji WZON o poziomie potrzeby wsparcia. Od 1 stycznia 2026 r. świadczenie przysługuje przy 70–100 pkt (art. 4 ust. 1 i art. 71 ustawy o świadczeniu wspierającym); w 2024 r. próg wynosił 87 pkt, w 2025 r. 78 pkt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ile wynosi świadczenie wspierające w 2026 roku?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Od 1 marca 2026 r. do 28 lutego 2027 r.: 70–74 pkt – 792 zł, 75–79 pkt – 1188 zł, 80–84 pkt – 1583 zł, 85–89 pkt – 2375 zł, 90–94 pkt – 3562 zł, 95–100 pkt – 4353 zł miesięcznie. To 40–220% renty socjalnej (1978,49 zł), zaokrąglone w górę do pełnych złotych."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Jak WZON liczy punkty poziomu potrzeby wsparcia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Każda z 32 czynności dostaje wartość: rodzaj wsparcia (0,80 / 0,90 / 0,99 / 1,00) × częstotliwość (0,50 / 0,75 / 0,95 / 1,00) × waga 4, zaokrągloną w górę do tysięcznych. Wynik to suma 25 najwyższych wartości, zaokrąglona w górę do pełnego punktu (§ 11 ust. 9 i 11 rozporządzenia, Dz.U. 2023 poz. 2581)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dlaczego liczy się tylko 25 z 32 czynności?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tak stanowi § 11 ust. 11 rozporządzenia w sprawie ustalania poziomu potrzeby wsparcia. Siedem najniżej ocenionych czynności nie wpływa na wynik, dlatego w odwołaniu warto skupić się na czynnościach, których podwyższenie zmieni sumę 25 najwyższych wartości."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy świadczenie wspierające zależy od dochodu i czy jest opodatkowane?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie zależy od dochodu i nie jest opodatkowane. Świadczenie przysługuje bez kryterium dochodowego, a zwolnienie z podatku przewiduje art. 21 ust. 1 pkt 8e ustawy o podatku dochodowym od osób fizycznych."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ile mam czasu na odwołanie od decyzji WZON?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "14 dni od doręczenia decyzji na wniosek o ponowne rozpatrzenie sprawy do wojewódzkiego zespołu (art. 6b⁵ ust. 5 ustawy o rehabilitacji zawodowej i społecznej). Odwołanie do sądu pracy i ubezpieczeń społecznych wnosi się na piśmie przez WZON w terminie miesiąca od doręczenia decyzji (art. 6c ust. 8 tej ustawy; art. 477⁹ k.p.c.). Zawsze sprawdź pouczenie w decyzji."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kiedy złożyć wniosek o świadczenie wspierające do ZUS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Najwcześniej w miesiącu, w którym decyzja WZON stała się ostateczna, i najlepiej w ciągu 3 miesięcy od dnia jej wydania – wtedy świadczenie przysługuje od miesiąca złożenia wniosku do WZON (art. 26 ust. 2 ustawy). Wniosek składa się wyłącznie elektronicznie: przez PUE/eZUS, Emp@tia lub bankowość elektroniczną."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy można pobierać świadczenie wspierające i świadczenie pielęgnacyjne jednocześnie?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie. Opiekun nie może pobierać świadczenia pielęgnacyjnego, specjalnego zasiłku opiekuńczego ani zasiłku dla opiekuna za ten sam okres, w którym osoba z niepełnosprawnością pobiera świadczenie wspierające. Świadczenie pielęgnacyjne wynosi w 2026 r. 3386 zł miesięcznie."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy po wniosku o ponowne rozpatrzenie punkty mogą się zmienić na niekorzyść?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie ma pewności, że nie. Ustawa o rehabilitacji nie przewiduje wprost zakazu orzekania na niekorzyść przy ponownym rozpatrzeniu sprawy, a zakaz z art. 139 k.p.a. dotyczy organu odwoławczego. Złóż wniosek po ocenie dowodów, a w razie wątpliwości skorzystaj wcześniej z bezpłatnej pomocy prawnej."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy świadczenie wspierające przysługuje w domu pomocy społecznej?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie. Świadczenie nie przysługuje m.in. w czasie pobytu w domu pomocy społecznej, zakładzie opiekuńczo-leczniczym, zakładzie pielęgnacyjno-opiekuńczym lub innej placówce zapewniającej całodobową opiekę (art. 5 pkt 1 ustawy o świadczeniu wspierającym)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Jak przygotować się do oceny WZON?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Zabierz posiadane orzeczenie, aktualną dokumentację medyczną i opisz konkretnie, w czym i jak często potrzebna jest pomoc przy 32 czynnościach. Najlepiej, by na ocenie była osoba, która na co dzień opiekuje się osobą z niepełnosprawnością."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy kalkulator wysyła moje dane?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie. Wszystkie obliczenia i dokumenty PDF powstają wyłącznie w Twojej przeglądarce. Serwis sam nie używa cookies ani analityki, a wpisane dane nie są nigdzie wysyłane. Cookies może zapisać wyłącznie operator płatności (Stripe) na własnej stronie płatności, na którą przechodzisz po kliknięciu „Zamawiam”. Dane możesz w każdej chwili usunąć przyciskiem „Usuń wszystkie dane”."
+     }
+    }
+   ]
   }
  ]
 }
@@ -215,13 +241,13 @@
 <header class="hero">
   <div class="wrap py-10 md:py-16">
     <p class="eyebrow">Świadczenie wspierające 2026 · ZUS · WZON</p>
-    <h1 class="mt-3"><span class="block hero-title">Kalkulator Punktów WZON</span> <span class="block hero-sub">(32 Czynności → Top 25) i Audytor Decyzji – Świadczenie Wspierające 2026 + Generator Odwołania do WZON</span></h1>
+    <h1 class="mt-3"><span class="block hero-title">Kalkulator punktów WZON</span> <span class="block hero-sub">Świadczenie wspierające 2026: punkty z 32 czynności (suma 25 najwyższych), kwota i wniosek o ponowne rozpatrzenie sprawy</span></h1>
+    <div class="answer mt-6" role="note"><p class="font-semibold text-slate-900">W skrócie</p><p class="mt-1">Świadczenie wspierające przysługuje od <strong>70 punktów</strong> w decyzji WZON. Od 1 marca 2026 r. do 28 lutego 2027 r. wynosi od <strong>792 zł</strong> (70–74 pkt) do <strong>4353 zł</strong> (95–100 pkt) miesięcznie – to 40–220% renty socjalnej – bez względu na dochód. Punkty to suma 25 najwyżej ocenionych z 32 czynności, zaokrąglona w górę. Na wniosek o ponowne rozpatrzenie sprawy masz 14 dni od doręczenia decyzji. Kwoty od 1 marca 2027 r. podamy po urzędowej waloryzacji renty socjalnej.</p></div>
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 no-print">
       <a href="#kalkulator" class="btn-primary">Policz punkty WZON</a>
       <a href="#odwolanie" class="link-strong">Przygotuj wniosek do WZON →</a>
     </div>
-    <p class="mt-6 hero-lead"><strong>Świadczenie wspierające przysługuje od 70 punktów w decyzji WZON i wynosi w 2026 r. od 792 do 4353 zł miesięcznie</strong>, bez względu na dochód. Punkty to suma 25 najwyżej ocenionych z 32 czynności. Kalkulator policzy je jak rozporządzenie i przygotuje wniosek o ponowne rozpatrzenie sprawy.</p>
-    <p class="mt-3 text-sm text-slate-700">Ostatnia aktualizacja: <time datetime="2026-12-14">14 grudnia 2026 r.</time> · Stan prawny na: 14 grudnia 2026 r.</p>
+    <p class="mt-3 text-sm text-slate-700">Ostatnia aktualizacja: <time datetime="2026-12-23">23 grudnia 2026 r.</time> · Stan prawny na: 23 grudnia 2026 r.</p>
     <ul class="mt-8 facts" aria-label="Najważniejsze informacje">
       <li><strong>od 70 pkt</strong> świadczenie od 1.01.2026</li>
       <li><strong>792–4353 zł</strong> miesięcznie (od 1.03.2026)</li>
@@ -243,7 +269,7 @@
 <section id="kwoty" class="hc-card bg-white rounded-2xl ring-1 ring-slate-200 p-5 md:p-8" aria-labelledby="h-kwoty">
   <h2 id="h-kwoty" class="text-xl md:text-2xl font-bold">Ile wynosi świadczenie wspierające od 1 marca 2026 r.?</h2>
   <p class="mt-2 text-slate-700">Kwota to procent renty socjalnej (od 1.03.2026 do 28.02.2027: <strong>1978,49 zł</strong>), zaokrąglony w górę do pełnych złotych. Świadczenie wypłaca ZUS, nie zależy od dochodu i jest wolne od podatku dochodowego. Kwoty zmieniają się co roku 1 marca (waloryzacja renty socjalnej).</p>
-  <p class="mt-2 text-sm text-slate-700">Podstawa: art. 4 ust. 1 i 2 <a href="https://api.sejm.gov.pl/eli/acts/DU/2026/873/text.pdf" rel="noopener" target="_blank">ustawy o świadczeniu wspierającym</a>; renta socjalna od 1.03.2026: <a href="https://www.zus.pl/swiadczenia/renty/kwoty-najnizszych-swiadczen-emerytalno-rentowych" rel="noopener" target="_blank">komunikat ZUS</a>. Stan prawny na: 14 grudnia 2026 r. <a href="/punkty-i-kwoty-2026">Przewodnik: punkty i kwoty 2026 →</a></p>
+  <p class="mt-2 text-sm text-slate-700">Podstawa: art. 4 ust. 1 i 2 <a href="https://api.sejm.gov.pl/eli/acts/DU/2026/873/text.pdf" rel="noopener" target="_blank">ustawy o świadczeniu wspierającym</a>; renta socjalna od 1.03.2026: <a href="https://www.zus.pl/swiadczenia/renty/kwoty-najnizszych-swiadczen-emerytalno-rentowych" rel="noopener" target="_blank">komunikat ZUS</a>. Stan prawny na: 23 grudnia 2026 r. <a href="/punkty-i-kwoty-2026">Przewodnik: punkty i kwoty 2026 →</a></p>
   <div class="mt-5 overflow-x-auto">
     <table class="w-full text-left text-sm md:text-base border-collapse min-w-[560px]">
       <caption class="sr-only">Kwoty świadczenia wspierającego według punktów WZON</caption>
@@ -612,7 +638,9 @@
   <h2 id="h-guides" class="text-xl md:text-2xl font-bold">Przewodniki</h2>
   <ul class="mt-3 grid md:grid-cols-3 gap-3">
     <li><a class="block p-4 rounded-xl ring-1 ring-slate-200 h-full" href="/punkty-i-kwoty-2026"><strong>Punkty i kwoty 2026</strong><span class="block text-slate-700">Progi od 70 pkt, tabela 792–4353 zł, zasady liczenia.</span></a></li>
+    <li><a class="block p-4 rounded-xl ring-1 ring-slate-200 h-full" href="/ile-punktow-swiadczenie-wspierajace"><strong>Ile punktów daje świadczenie</strong><span class="block text-slate-700">Progi 70–95 pkt, etapy 2024–2026, przykłady z liczbami.</span></a></li>
     <li><a class="block p-4 rounded-xl ring-1 ring-slate-200 h-full" href="/odwolanie-od-decyzji-wzon"><strong>Odwołanie od decyzji WZON</strong><span class="block text-slate-700">Wniosek w 14 dni, co napisać, sąd, terminy ZUS.</span></a></li>
+    <li><a class="block p-4 rounded-xl ring-1 ring-slate-200 h-full" href="/odwolanie-od-decyzji-wzon-wzor"><strong>Wzór wniosku o ponowne rozpatrzenie</strong><span class="block text-slate-700">Szablon pisma, opis pól, przykład z liczbami.</span></a></li>
     <li><a class="block p-4 rounded-xl ring-1 ring-slate-200 h-full" href="/jak-przygotowac-sie-do-oceny-wzon"><strong>Jak przygotować się do oceny</strong><span class="block text-slate-700">Dokumenty i opis potrzeb przy 32 czynnościach.</span></a></li>
   </ul>
 </section>
@@ -620,7 +648,7 @@
 <!-- FAQ -->
 <section id="faq" class="hc-card bg-white rounded-2xl ring-1 ring-slate-200 p-5 md:p-8" aria-labelledby="h-faq">
   <h2 id="h-faq" class="text-xl md:text-2xl font-bold">Najczęstsze pytania</h2>
-  <div class="mt-4 divide-y divide-slate-200"><details class="py-3"><summary class="font-semibold">Ile punktów trzeba mieć, żeby dostać świadczenie wspierające w 2026 roku?</summary><p class="mt-2 text-slate-700">Co najmniej 70 punktów w decyzji WZON o poziomie potrzeby wsparcia. Od 1 stycznia 2026 r. świadczenie przysługuje przy 70–100 pkt (art. 4 ust. 1 i art. 71 ustawy o świadczeniu wspierającym); w 2024 r. próg wynosił 87 pkt, w 2025 r. 78 pkt.</p></details><details class="py-3"><summary class="font-semibold">Ile wynosi świadczenie wspierające w 2026 roku?</summary><p class="mt-2 text-slate-700">Od 1 marca 2026 r. do 28 lutego 2027 r.: 70–74 pkt – 792 zł, 75–79 pkt – 1188 zł, 80–84 pkt – 1583 zł, 85–89 pkt – 2375 zł, 90–94 pkt – 3562 zł, 95–100 pkt – 4353 zł miesięcznie. To 40–220% renty socjalnej (1978,49 zł), zaokrąglone w górę do pełnych złotych.</p><p class="mt-1"><a href="/punkty-i-kwoty-2026">Więcej w przewodniku →</a></p></details><details class="py-3"><summary class="font-semibold">Jak WZON liczy punkty poziomu potrzeby wsparcia?</summary><p class="mt-2 text-slate-700">Każda z 32 czynności dostaje wartość: rodzaj wsparcia (0,80 / 0,90 / 0,99 / 1,00) × częstotliwość (0,50 / 0,75 / 0,95 / 1,00) × waga 4, zaokrągloną w górę do tysięcznych. Wynik to suma 25 najwyższych wartości, zaokrąglona w górę do pełnego punktu (§ 11 ust. 9 i 11 rozporządzenia, Dz.U. 2023 poz. 2581).</p></details><details class="py-3"><summary class="font-semibold">Dlaczego liczy się tylko 25 z 32 czynności?</summary><p class="mt-2 text-slate-700">Tak stanowi § 11 ust. 11 rozporządzenia w sprawie ustalania poziomu potrzeby wsparcia. Siedem najniżej ocenionych czynności nie wpływa na wynik, dlatego w odwołaniu warto skupić się na czynnościach, których podwyższenie zmieni sumę 25 najwyższych wartości.</p></details><details class="py-3"><summary class="font-semibold">Czy świadczenie wspierające zależy od dochodu i czy jest opodatkowane?</summary><p class="mt-2 text-slate-700">Nie zależy od dochodu i nie jest opodatkowane. Świadczenie przysługuje bez kryterium dochodowego, a zwolnienie z podatku przewiduje art. 21 ust. 1 pkt 8e ustawy o podatku dochodowym od osób fizycznych.</p></details><details class="py-3"><summary class="font-semibold">Ile mam czasu na odwołanie od decyzji WZON?</summary><p class="mt-2 text-slate-700">14 dni od doręczenia decyzji na wniosek o ponowne rozpatrzenie sprawy, składany do tego samego WZON. Od decyzji wydanej po ponownym rozpatrzeniu przysługuje odwołanie do sądu pracy i ubezpieczeń społecznych w terminie miesiąca, za pośrednictwem WZON. Zawsze sprawdź pouczenie w decyzji.</p><p class="mt-1"><a href="/odwolanie-od-decyzji-wzon">Więcej w przewodniku →</a></p></details><details class="py-3"><summary class="font-semibold">Kiedy złożyć wniosek o świadczenie wspierające do ZUS?</summary><p class="mt-2 text-slate-700">Najwcześniej w miesiącu, w którym decyzja WZON stała się ostateczna, i najlepiej w ciągu 3 miesięcy od dnia jej wydania – wtedy świadczenie przysługuje od miesiąca złożenia wniosku do WZON (art. 26 ust. 2 ustawy). Wniosek składa się wyłącznie elektronicznie: przez PUE/eZUS, Emp@tia lub bankowość elektroniczną.</p></details><details class="py-3"><summary class="font-semibold">Czy można pobierać świadczenie wspierające i świadczenie pielęgnacyjne jednocześnie?</summary><p class="mt-2 text-slate-700">Nie. Opiekun nie może pobierać świadczenia pielęgnacyjnego, specjalnego zasiłku opiekuńczego ani zasiłku dla opiekuna za ten sam okres, w którym osoba z niepełnosprawnością pobiera świadczenie wspierające. Świadczenie pielęgnacyjne wynosi w 2026 r. 3386 zł miesięcznie.</p></details><details class="py-3"><summary class="font-semibold">Czy WZON może obniżyć punkty po wniosku o ponowne rozpatrzenie?</summary><p class="mt-2 text-slate-700">Co do zasady nie. Obowiązuje zakaz orzekania na niekorzyść strony (art. 139 w związku z art. 127 § 3 Kodeksu postępowania administracyjnego). Wyjątkiem jest decyzja, która rażąco narusza prawo lub rażąco narusza interes społeczny.</p></details><details class="py-3"><summary class="font-semibold">Czy świadczenie wspierające przysługuje w domu pomocy społecznej?</summary><p class="mt-2 text-slate-700">Nie. Świadczenie nie przysługuje m.in. w czasie pobytu w domu pomocy społecznej, zakładzie opiekuńczo-leczniczym, zakładzie pielęgnacyjno-opiekuńczym lub innej placówce zapewniającej całodobową opiekę (art. 5 pkt 1 ustawy o świadczeniu wspierającym).</p></details><details class="py-3"><summary class="font-semibold">Jak przygotować się do oceny WZON?</summary><p class="mt-2 text-slate-700">Zabierz posiadane orzeczenie, aktualną dokumentację medyczną i opisz konkretnie, w czym i jak często potrzebna jest pomoc przy 32 czynnościach. Najlepiej, by na ocenie była osoba, która na co dzień opiekuje się osobą z niepełnosprawnością.</p><p class="mt-1"><a href="/jak-przygotowac-sie-do-oceny-wzon">Więcej w przewodniku →</a></p></details><details class="py-3"><summary class="font-semibold">Czy kalkulator wysyła moje dane?</summary><p class="mt-2 text-slate-700">Nie. Wszystkie obliczenia i dokumenty PDF powstają wyłącznie w Twojej przeglądarce. Serwis sam nie używa cookies ani analityki, a wpisane dane nie są nigdzie wysyłane. Cookies może zapisać wyłącznie operator płatności (Stripe) na własnej stronie płatności, na którą przechodzisz po kliknięciu „Zamawiam”. Dane możesz w każdej chwili usunąć przyciskiem „Usuń wszystkie dane”.</p></details></div>
+  <div class="mt-4 divide-y divide-slate-200"><details class="py-3"><summary class="font-semibold">Ile punktów trzeba mieć, żeby dostać świadczenie wspierające w 2026 roku?</summary><p class="mt-2 text-slate-700">Co najmniej 70 punktów w decyzji WZON o poziomie potrzeby wsparcia. Od 1 stycznia 2026 r. świadczenie przysługuje przy 70–100 pkt (art. 4 ust. 1 i art. 71 ustawy o świadczeniu wspierającym); w 2024 r. próg wynosił 87 pkt, w 2025 r. 78 pkt.</p></details><details class="py-3"><summary class="font-semibold">Ile wynosi świadczenie wspierające w 2026 roku?</summary><p class="mt-2 text-slate-700">Od 1 marca 2026 r. do 28 lutego 2027 r.: 70–74 pkt – 792 zł, 75–79 pkt – 1188 zł, 80–84 pkt – 1583 zł, 85–89 pkt – 2375 zł, 90–94 pkt – 3562 zł, 95–100 pkt – 4353 zł miesięcznie. To 40–220% renty socjalnej (1978,49 zł), zaokrąglone w górę do pełnych złotych.</p><p class="mt-1"><a href="/punkty-i-kwoty-2026">Więcej w przewodniku →</a></p></details><details class="py-3"><summary class="font-semibold">Jak WZON liczy punkty poziomu potrzeby wsparcia?</summary><p class="mt-2 text-slate-700">Każda z 32 czynności dostaje wartość: rodzaj wsparcia (0,80 / 0,90 / 0,99 / 1,00) × częstotliwość (0,50 / 0,75 / 0,95 / 1,00) × waga 4, zaokrągloną w górę do tysięcznych. Wynik to suma 25 najwyższych wartości, zaokrąglona w górę do pełnego punktu (§ 11 ust. 9 i 11 rozporządzenia, Dz.U. 2023 poz. 2581).</p></details><details class="py-3"><summary class="font-semibold">Dlaczego liczy się tylko 25 z 32 czynności?</summary><p class="mt-2 text-slate-700">Tak stanowi § 11 ust. 11 rozporządzenia w sprawie ustalania poziomu potrzeby wsparcia. Siedem najniżej ocenionych czynności nie wpływa na wynik, dlatego w odwołaniu warto skupić się na czynnościach, których podwyższenie zmieni sumę 25 najwyższych wartości.</p></details><details class="py-3"><summary class="font-semibold">Czy świadczenie wspierające zależy od dochodu i czy jest opodatkowane?</summary><p class="mt-2 text-slate-700">Nie zależy od dochodu i nie jest opodatkowane. Świadczenie przysługuje bez kryterium dochodowego, a zwolnienie z podatku przewiduje art. 21 ust. 1 pkt 8e ustawy o podatku dochodowym od osób fizycznych.</p></details><details class="py-3"><summary class="font-semibold">Ile mam czasu na odwołanie od decyzji WZON?</summary><p class="mt-2 text-slate-700">14 dni od doręczenia decyzji na wniosek o ponowne rozpatrzenie sprawy do wojewódzkiego zespołu (art. 6b⁵ ust. 5 ustawy o rehabilitacji zawodowej i społecznej). Odwołanie do sądu pracy i ubezpieczeń społecznych wnosi się na piśmie przez WZON w terminie miesiąca od doręczenia decyzji (art. 6c ust. 8 tej ustawy; art. 477⁹ k.p.c.). Zawsze sprawdź pouczenie w decyzji.</p><p class="mt-1"><a href="/odwolanie-od-decyzji-wzon">Więcej w przewodniku →</a></p></details><details class="py-3"><summary class="font-semibold">Kiedy złożyć wniosek o świadczenie wspierające do ZUS?</summary><p class="mt-2 text-slate-700">Najwcześniej w miesiącu, w którym decyzja WZON stała się ostateczna, i najlepiej w ciągu 3 miesięcy od dnia jej wydania – wtedy świadczenie przysługuje od miesiąca złożenia wniosku do WZON (art. 26 ust. 2 ustawy). Wniosek składa się wyłącznie elektronicznie: przez PUE/eZUS, Emp@tia lub bankowość elektroniczną.</p></details><details class="py-3"><summary class="font-semibold">Czy można pobierać świadczenie wspierające i świadczenie pielęgnacyjne jednocześnie?</summary><p class="mt-2 text-slate-700">Nie. Opiekun nie może pobierać świadczenia pielęgnacyjnego, specjalnego zasiłku opiekuńczego ani zasiłku dla opiekuna za ten sam okres, w którym osoba z niepełnosprawnością pobiera świadczenie wspierające. Świadczenie pielęgnacyjne wynosi w 2026 r. 3386 zł miesięcznie.</p></details><details class="py-3"><summary class="font-semibold">Czy po wniosku o ponowne rozpatrzenie punkty mogą się zmienić na niekorzyść?</summary><p class="mt-2 text-slate-700">Nie ma pewności, że nie. Ustawa o rehabilitacji nie przewiduje wprost zakazu orzekania na niekorzyść przy ponownym rozpatrzeniu sprawy, a zakaz z art. 139 k.p.a. dotyczy organu odwoławczego. Złóż wniosek po ocenie dowodów, a w razie wątpliwości skorzystaj wcześniej z bezpłatnej pomocy prawnej.</p></details><details class="py-3"><summary class="font-semibold">Czy świadczenie wspierające przysługuje w domu pomocy społecznej?</summary><p class="mt-2 text-slate-700">Nie. Świadczenie nie przysługuje m.in. w czasie pobytu w domu pomocy społecznej, zakładzie opiekuńczo-leczniczym, zakładzie pielęgnacyjno-opiekuńczym lub innej placówce zapewniającej całodobową opiekę (art. 5 pkt 1 ustawy o świadczeniu wspierającym).</p></details><details class="py-3"><summary class="font-semibold">Jak przygotować się do oceny WZON?</summary><p class="mt-2 text-slate-700">Zabierz posiadane orzeczenie, aktualną dokumentację medyczną i opisz konkretnie, w czym i jak często potrzebna jest pomoc przy 32 czynnościach. Najlepiej, by na ocenie była osoba, która na co dzień opiekuje się osobą z niepełnosprawnością.</p><p class="mt-1"><a href="/jak-przygotowac-sie-do-oceny-wzon">Więcej w przewodniku →</a></p></details><details class="py-3"><summary class="font-semibold">Czy kalkulator wysyła moje dane?</summary><p class="mt-2 text-slate-700">Nie. Wszystkie obliczenia i dokumenty PDF powstają wyłącznie w Twojej przeglądarce. Serwis sam nie używa cookies ani analityki, a wpisane dane nie są nigdzie wysyłane. Cookies może zapisać wyłącznie operator płatności (Stripe) na własnej stronie płatności, na którą przechodzisz po kliknięciu „Zamawiam”. Dane możesz w każdej chwili usunąć przyciskiem „Usuń wszystkie dane”.</p></details></div>
 </section>
 
 </main>
@@ -645,7 +673,7 @@
     <div>
       <p class="font-semibold text-slate-900">Ważne</p>
       <p class="mt-2">Serwis niezależny – niepowiązany z WZON, ZUS ani administracją rządową. To nie jest porada prawna ani medyczna. Ostateczną liczbę punktów ustala WZON, a kwotę świadczenia – ZUS.</p>
-      <p class="mt-2">Ostatnia aktualizacja: 14 grudnia 2026 r.</p>
+      <p class="mt-2">Ostatnia aktualizacja: 23 grudnia 2026 r.</p>
     </div>
     <div>
       <p class="font-semibold text-slate-900">Serwis</p>

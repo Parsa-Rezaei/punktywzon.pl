@@ -28,46 +28,66 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/app.css?v=20261214">
+<link rel="stylesheet" href="/assets/app.css?v=20261223">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
+ "@graph": [
   {
-   "@type": "ListItem",
-   "position": 1,
+   "@type": "Organization",
+   "@id": "https://punktywzon.pl/#organization",
    "name": "Kalkulator Punktów WZON",
-   "item": "https://punktywzon.pl/"
+   "url": "https://punktywzon.pl/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://punktywzon.pl/icon-512.png"
+   },
+   "email": "parsa.rezaei.2014@gmail.com"
   },
   {
-   "@type": "ListItem",
-   "position": 2,
-   "name": "O serwisie i kontakt",
-   "item": "https://punktywzon.pl/kontakt"
+   "@type": "WebSite",
+   "@id": "https://punktywzon.pl/#website",
+   "url": "https://punktywzon.pl/",
+   "name": "Kalkulator Punktów WZON",
+   "inLanguage": "pl-PL",
+   "publisher": {
+    "@id": "https://punktywzon.pl/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://punktywzon.pl/kontakt#webpage",
+   "url": "https://punktywzon.pl/kontakt",
+   "inLanguage": "pl-PL",
+   "isPartOf": {
+    "@id": "https://punktywzon.pl/#website"
+   },
+   "publisher": {
+    "@id": "https://punktywzon.pl/#organization"
+   },
+   "description": "Kto prowadzi punktywzon.pl, kontakt e-mail, reklama i współpraca dla kancelarii i organizacji. Serwis niezależny – to nie jest porada prawna ani medyczna.",
+   "dateModified": "2026-12-23",
+   "name": "O serwisie i kontakt"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://punktywzon.pl/kontakt#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Kalkulator Punktów WZON",
+     "item": "https://punktywzon.pl/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "O serwisie i kontakt",
+     "item": "https://punktywzon.pl/kontakt"
+    }
+   ]
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "AboutPage",
- "name": "O serwisie i kontakt",
- "description": "Kto prowadzi punktywzon.pl, kontakt e-mail, reklama i współpraca dla kancelarii i organizacji. Serwis niezależny – to nie jest porada prawna ani medyczna.",
- "url": "https://punktywzon.pl/kontakt",
- "inLanguage": "pl-PL",
- "dateModified": "2026-12-14",
- "isPartOf": {
-  "@type": "WebSite",
-  "name": "Kalkulator Punktów WZON",
-  "url": "https://punktywzon.pl/"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Kalkulator Punktów WZON",
-  "url": "https://punktywzon.pl/"
- }
 }
 </script>
 </head>
@@ -77,7 +97,8 @@
 <main id="tresc" class="page">
   <nav aria-label="Ścieżka" class="text-sm text-slate-700"><a href="/">Strona główna</a> › <span aria-current="page">O serwisie i kontakt</span></nav>
   <h1 class="mt-4">O serwisie i kontakt</h1>
-  <p class="text-sm text-slate-700">Ostatnia aktualizacja: <time datetime="2026-12-14">14 grudnia 2026 r.</time></p>
+  <p class="text-sm text-slate-700">Ostatnia aktualizacja: <time datetime="2026-12-23">23 grudnia 2026 r.</time></p>
+
 
   <p class="hero-lead mt-6">punktywzon.pl to niezależny, bezpłatny kalkulator punktów WZON i generator dokumentów dla osób z niepełnosprawnościami i ich rodzin. Liczy poziom potrzeby wsparcia tak, jak opisuje to rozporządzenie, i pokazuje kwotę świadczenia wspierającego.</p>
 
@@ -103,6 +124,7 @@
   </ul>
   <p>Zobacz też: <a href="/polityka-prywatnosci">Polityka prywatności i cookies</a>.</p>
 
+
   <p class="mt-10"><a href="/" class="btn-primary">Policz punkty WZON</a></p>
 </main>
 <footer class="site-footer mt-12">
@@ -111,13 +133,13 @@
       <p class="font-semibold text-slate-900">Przewodniki</p>
       <ul class="mt-2 space-y-1">
         <li><a href="/">Kalkulator punktów WZON</a></li>
-        <li><a href="/punkty-i-kwoty-2026">Punkty i kwoty 2026</a></li><li><a href="/odwolanie-od-decyzji-wzon">Odwołanie od decyzji WZON</a></li><li><a href="/jak-przygotowac-sie-do-oceny-wzon">Jak przygotować się do oceny</a></li>
+        <li><a href="/punkty-i-kwoty-2026">Punkty i kwoty 2026</a></li><li><a href="/ile-punktow-swiadczenie-wspierajace">Ile punktów daje świadczenie</a></li><li><a href="/odwolanie-od-decyzji-wzon">Odwołanie od decyzji WZON</a></li><li><a href="/odwolanie-od-decyzji-wzon-wzor">Wzór wniosku o ponowne rozpatrzenie</a></li><li><a href="/jak-przygotowac-sie-do-oceny-wzon">Jak przygotować się do oceny</a></li>
       </ul>
     </nav>
     <div>
       <p class="font-semibold text-slate-900">Ważne</p>
       <p class="mt-2">Serwis niezależny – niepowiązany z WZON, ZUS ani administracją rządową. To nie jest porada prawna ani medyczna. Ostateczną liczbę punktów ustala WZON, a kwotę świadczenia – ZUS.</p>
-      <p class="mt-2">Ostatnia aktualizacja: 14 grudnia 2026 r.</p>
+      <p class="mt-2">Ostatnia aktualizacja: 23 grudnia 2026 r.</p>
     </div>
     <div>
       <p class="font-semibold text-slate-900">Serwis</p>

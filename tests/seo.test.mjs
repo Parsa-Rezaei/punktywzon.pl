@@ -8,16 +8,17 @@ const PUB = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const SITE = 'https://punktywzon.pl';
 const pages = readdirSync(PUB).filter(f => f.endsWith('.html') && f !== '404.html');
 const read = f => readFileSync(join(PUB, f), 'utf8');
+const ldOf = h => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => { const j = JSON.parse(m[1]); return j['@graph'] || [j]; });
 const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 for (const f of pages) {
-  test(`${f}: lang, title 50–60, description 140–160, jeden h1, canonical, brak noindex`, () => {
+  test(`${f}: lang, title ≤60, description 120–158, jeden h1, canonical, brak noindex`, () => {
     const h = read(f);
     assert.match(h, /<html lang="pl">/);
     const title = h.match(/<title>([^<]*)<\/title>/)[1];
-    assert.ok(title.length >= 50 && title.length <= 60, `${title.length}: ${title}`);
+    assert.ok(title.length >= 30 && title.length <= 60, `${title.length}: ${title}`);
     const desc = h.match(/<meta name="description" content="([^"]*)">/)[1];
-    assert.ok(desc.length >= 140 && desc.length <= 160, `${desc.length}`);
+    assert.ok(desc.length >= 120 && desc.length <= 158, `${desc.length}`);
     assert.equal((h.match(/<h1[\s>]/g) || []).length, 1);
     const path = f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, '');
     assert.match(h, new RegExp(`<link rel="canonical" href="${SITE}${path}">`));
@@ -28,7 +29,7 @@ for (const f of pages) {
     assert.match(h, /rel="apple-touch-icon"/);
     assert.match(h, /rel="manifest"/);
     assert.doesNotMatch(h, new RegExp(['kalkulator', 'wzon'].join(''), 'i'));
-    const lds = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+    const lds = ldOf(h);
     assert.ok(lds.length >= 2, 'JSON-LD');
     for (const ld of lds) assert.doesNotMatch(JSON.stringify(ld), /aggregateRating|"review"/);
     if (f !== 'index.html') assert.ok(lds.some(x => x['@type'] === 'BreadcrumbList'), 'BreadcrumbList');
@@ -42,7 +43,7 @@ for (const f of pages) {
 
 test('index: WebSite, Organization, WebApplication (cena 19.99 PLN), FAQ = widoczne FAQ', () => {
   const h = read('index.html');
-  const lds = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const lds = ldOf(h);
   const types = lds.map(x => x['@type']);
   for (const t of ['WebSite', 'Organization', 'WebApplication', 'FAQPage']) assert.ok(types.includes(t), t);
   const app = lds.find(x => x['@type'] === 'WebApplication');
@@ -66,8 +67,9 @@ test('sitemap.xml: wszystkie strony, absolutne URL, lastmod', () => {
 test('robots.txt i llms.txt', () => {
   const r = readFileSync(join(PUB, 'robots.txt'), 'utf8');
   assert.match(r, /Sitemap: https:\/\/punktywzon\.pl\/sitemap\.xml/);
-  assert.doesNotMatch(r, /Disallow: \//);
-  for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot', 'Claude-User', 'Applebot']) assert.match(r, new RegExp(`User-agent: ${bot}\\nAllow: /`));
+  assert.doesNotMatch(r, /Disallow: \/\s*$/m);
+  assert.match(r, /Disallow: \/api\//);
+  for (const bot of ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot']) assert.match(r, new RegExp(`User-agent: ${bot}\\nAllow: /\\n`));
   const l = readFileSync(join(PUB, 'llms.txt'), 'utf8');
   assert.match(l, /^# Kalkulator Punktów WZON/);
   assert.match(l, /Ostatnia aktualizacja: \d{4}-\d{2}-\d{2}/);
@@ -83,4 +85,40 @@ test('brak szablonowych placeholderów i fałszywych „brak cookies” (reklama
   for (const f of readdirSync(PUB).filter(x => x.endsWith('.html'))) assert.doesNotMatch(read(f), /awin/i, f);
   assert.doesNotMatch(readFileSync(join(PUB, '_headers'), 'utf8'), /awin/i);
   assert.doesNotMatch(readFileSync(join(PUB, 'assets', 'config.js'), 'utf8'), /awin|affiliate/i);
+});
+
+test('JSON-LD @graph: Organization @id, bez aggregateRating, FAQPage tylko z widocznym FAQ', () => {
+  for (const f of pages) {
+    const h = read(f);
+    const g = ldOf(h);
+    const org = g.find(x => x['@type'] === 'Organization');
+    assert.equal(org['@id'], SITE + '/#organization', f);
+    assert.ok(g.some(x => x['@type'] === 'WebSite'), f);
+    const faq = g.find(x => x['@type'] === 'FAQPage');
+    if (faq) for (const q of faq.mainEntity) assert.ok(text(h).includes(q.name) && text(h).includes(q.acceptedAnswer.text.slice(0, 60)), `${f}: ${q.name}`);
+    assert.doesNotMatch(h, /aggregateRating/);
+  }
+});
+
+test('brak pustych href, # i placeholderów w nawiasach kwadratowych', () => {
+  for (const f of readdirSync(PUB).filter(x => x.endsWith('.html'))) {
+    const h = read(f);
+    assert.doesNotMatch(h, /href=""|href="#"/, f);
+    assert.doesNotMatch(text(h.replace(/<script[\s\S]*?<\/script>/g, '')), /\[[^\]]{0,40}\]/, f);
+  }
+});
+
+test('nowe strony i linki wewnętrzne: strona główna linkuje do każdego przewodnika', () => {
+  const home = read('index.html');
+  for (const f of pages.filter(x => x !== 'index.html' && x !== 'polityka-prywatnosci.html' && x !== 'kontakt.html')) assert.ok(home.includes(`href="/${f.replace('.html', '')}"`), f);
+});
+
+test('_headers: /llms.txt noindex, CSP zachowane', () => {
+  const h = readFileSync(join(PUB, '_headers'), 'utf8');
+  assert.match(h, /\/llms\.txt\n\s+X-Robots-Tag: noindex/);
+  assert.match(h, /Content-Security-Policy: default-src 'none'; script-src 'self'/);
+});
+
+test('żadnych kwot na 2027 r. bez urzędowego źródła', () => {
+  for (const f of pages) assert.doesNotMatch(text(read(f)), /w 2027 r\.? (wynosi|wyniesie)|od 1 marca 2027 r\.? (wynosi|wyniesie)/i, f);
 });

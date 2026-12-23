@@ -14,3 +14,7 @@
 
 /assets/config.js
   Cache-Control: no-cache
+
+/llms.txt
+  X-Robots-Tag: noindex
+  Content-Type: text/plain; charset=utf-8

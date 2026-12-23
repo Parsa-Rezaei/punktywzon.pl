@@ -28,53 +28,113 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/app.css?v=20261214">
+<link rel="stylesheet" href="/assets/app.css?v=20261223">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
+ "@graph": [
   {
-   "@type": "ListItem",
-   "position": 1,
+   "@type": "Organization",
+   "@id": "https://punktywzon.pl/#organization",
    "name": "Kalkulator Punktów WZON",
-   "item": "https://punktywzon.pl/"
+   "url": "https://punktywzon.pl/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://punktywzon.pl/icon-512.png"
+   },
+   "email": "parsa.rezaei.2014@gmail.com"
   },
   {
-   "@type": "ListItem",
-   "position": 2,
-   "name": "Punkty i kwoty 2026",
-   "item": "https://punktywzon.pl/punkty-i-kwoty-2026"
+   "@type": "WebSite",
+   "@id": "https://punktywzon.pl/#website",
+   "url": "https://punktywzon.pl/",
+   "name": "Kalkulator Punktów WZON",
+   "inLanguage": "pl-PL",
+   "publisher": {
+    "@id": "https://punktywzon.pl/#organization"
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://punktywzon.pl/punkty-i-kwoty-2026#article",
+   "url": "https://punktywzon.pl/punkty-i-kwoty-2026",
+   "inLanguage": "pl-PL",
+   "isPartOf": {
+    "@id": "https://punktywzon.pl/#website"
+   },
+   "publisher": {
+    "@id": "https://punktywzon.pl/#organization"
+   },
+   "description": "Ile punktów WZON trzeba mieć i ile wynosi świadczenie wspierające w 2026 r.? Tabela kwot 792–4353 zł, progi od 70 pkt, zasady liczenia i źródła prawne.",
+   "dateModified": "2026-12-23",
+   "headline": "Świadczenie wspierające 2026: ile punktów i jaka kwota",
+   "datePublished": "2026-12-23",
+   "author": {
+    "@id": "https://punktywzon.pl/#organization"
+   },
+   "image": "https://punktywzon.pl/og-image.png",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://punktywzon.pl/punkty-i-kwoty-2026"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://punktywzon.pl/punkty-i-kwoty-2026#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Kalkulator Punktów WZON",
+     "item": "https://punktywzon.pl/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Punkty i kwoty 2026",
+     "item": "https://punktywzon.pl/punkty-i-kwoty-2026"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://punktywzon.pl/punkty-i-kwoty-2026#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Ile punktów trzeba mieć, żeby dostać świadczenie wspierające w 2026 roku?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Co najmniej 70 punktów w decyzji WZON (art. 4 ust. 1 ustawy o świadczeniu wspierającym). Od 1 stycznia 2026 r. obowiązuje pełna skala 70–100 pkt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ile wynosi świadczenie wspierające od 1 marca 2026 roku?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Od 1 marca 2026 r. do 28 lutego 2027 r.: 70–74 pkt – 792 zł, 75–79 – 1188 zł, 80–84 – 1583 zł, 85–89 – 2375 zł, 90–94 – 3562 zł, 95–100 – 4353 zł miesięcznie (40–220% renty socjalnej 1978,49 zł)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy świadczenie wspierające zależy od dochodu i jest opodatkowane?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie zależy od dochodu (gov.pl) i jest zwolnione z podatku dochodowego (art. 21 ust. 1 pkt 8e ustawy o PIT, dodany ustawą o świadczeniu wspierającym)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Co się zmieni od 1 marca 2027 roku?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kwoty w złotych zmienią się wraz z waloryzacją renty socjalnej; progi punktowe i procenty (40–220%) pozostają. Wskaźnika waloryzacji od 1.03.2027 nie znaleźliśmy jeszcze w źródłach urzędowych, więc nie podajemy kwot na 2027 r."
+     }
+    }
+   ]
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Article",
- "headline": "Świadczenie wspierające 2026: ile punktów i jaka kwota",
- "description": "Ile punktów WZON trzeba mieć i ile wynosi świadczenie wspierające w 2026 r.? Tabela kwot 792–4353 zł, progi od 70 pkt, zasady liczenia i źródła prawne.",
- "url": "https://punktywzon.pl/punkty-i-kwoty-2026",
- "inLanguage": "pl-PL",
- "dateModified": "2026-12-14",
- "isPartOf": {
-  "@type": "WebSite",
-  "name": "Kalkulator Punktów WZON",
-  "url": "https://punktywzon.pl/"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Kalkulator Punktów WZON",
-  "url": "https://punktywzon.pl/"
- },
- "datePublished": "2026-12-14",
- "author": {
-  "@type": "Organization",
-  "name": "Kalkulator Punktów WZON",
-  "url": "https://punktywzon.pl/"
- },
- "image": "https://punktywzon.pl/og-image.png"
 }
 </script>
 </head>
@@ -84,9 +144,9 @@
 <main id="tresc" class="page">
   <nav aria-label="Ścieżka" class="text-sm text-slate-700"><a href="/">Strona główna</a> › <span aria-current="page">Punkty i kwoty 2026</span></nav>
   <h1 class="mt-4">Świadczenie wspierające 2026: ile punktów i jaka kwota</h1>
-  <p class="text-sm text-slate-700">Ostatnia aktualizacja: <time datetime="2026-12-14">14 grudnia 2026 r.</time></p>
+  <p class="text-sm text-slate-700">Ostatnia aktualizacja: <time datetime="2026-12-23">23 grudnia 2026 r.</time></p>
+<div class="answer mt-6" role="note"><p class="font-semibold text-slate-900">W skrócie</p><p class="mt-1">Świadczenie wspierające przysługuje od <strong>70 punktów</strong> w decyzji WZON. Od 1 marca 2026 r. do 28 lutego 2027 r. wynosi od <strong>792 zł</strong> (70–74 pkt) do <strong>4353 zł</strong> (95–100 pkt) miesięcznie – to 40–220% renty socjalnej (1978,49 zł), zaokrąglone w górę do pełnych złotych. Nie zależy od dochodu i jest zwolnione z podatku dochodowego. Kwoty na kolejne okresy zmienią się wraz z waloryzacją renty socjalnej.</p></div>
 
-  <p class="hero-lead mt-6"><strong>Świadczenie wspierające przysługuje od 70 punktów w decyzji WZON.</strong> Od 1 marca 2026 r. wynosi od 792 zł (70–74 pkt) do 4353 zł miesięcznie (95–100 pkt), bez względu na dochód i bez podatku. Kwota zależy wyłącznie od liczby punktów i wysokości renty socjalnej.</p>
 
   <h2>Skala punktów 0–100 – co oznacza wynik w decyzji</h2>
   <p>Wojewódzki zespół do spraw orzekania o niepełnosprawności (WZON) ustala poziom potrzeby wsparcia w skali od 0 do 100 punktów. Ocenia 32 czynności codziennego funkcjonowania – od zmiany pozycji ciała, przez mycie i ubieranie się, po załatwianie spraw urzędowych. Każda czynność może dostać od 0,000 do 4,000 pkt, a do wyniku wchodzi tylko 25 najwyżej ocenionych czynności. Suma jest zaokrąglana w górę do pełnego punktu (§ 11 ust. 9 i 11 rozporządzenia w sprawie ustalania poziomu potrzeby wsparcia).</p>
@@ -116,9 +176,15 @@
   <p>Wartość jednej czynności to iloczyn: rodzaj wsparcia (towarzyszące 0,80, częściowe 0,90, pełne 0,99, szczególne 1,00) × częstotliwość (czasami 0,50, często 0,75, bardzo często 0,95, zawsze 1,00) × waga 4. Jeżeli osoba wykonuje czynność samodzielnie, wartość wynosi 0 (§ 11 ust. 3–9 rozporządzenia). Na przykład wsparcie częściowe, potrzebne zawsze: 0,90 × 1,00 × 4 = 3,600 pkt. Wsparcie pełne, potrzebne zawsze: 0,99 × 1,00 × 4 = 3,960 pkt.</p>
   <p>Ponieważ suma jest zaokrąglana w górę, wynik 89,001 pkt w sumie 25 czynności oznacza już 90 pkt – i 3562 zł zamiast 2375 zł miesięcznie. Dlatego przy wyniku tuż pod progiem warto dokładnie sprawdzić ocenę każdej czynności. <a href="/#kalkulator">Kalkulator punktów WZON</a> liczy sumę 25 najwyższych wartości tak samo jak rozporządzenie i pokazuje, ile brakuje do kolejnego progu.</p>
 
+  <h2 id="od-marca-2027">Od 1 marca 2027 r. – co się zmieni</h2>
+  <p>Kwoty z tabeli obowiązują do <strong>28 lutego 2027 r.</strong> Świadczenie wspierające jest procentem renty socjalnej (art. 4 ust. 1 ustawy), a gov.pl podaje, że jest waloryzowane razem z coroczną waloryzacją renty socjalnej. Zmienią się więc <em>kwoty w złotych</em>, a nie progi punktowe ani procenty (40–220%).</p>
+  <p>Na dzień 23 grudnia 2026 r. nie znaleźliśmy w źródłach urzędowych ogłoszonego wskaźnika waloryzacji od 1 marca 2027 r., dlatego <strong>nie podajemy kwot na 2027 rok</strong>. Gdy ZUS i MRPiPS opublikują nową kwotę renty socjalnej, zaktualizujemy tabelę i kalkulator. Nowe kwoty zaczną obowiązywać z urzędu – nie trzeba składać wniosku (ZUS waloryzuje świadczenia z urzędu).</p>
+  <p>Podobnie świadczenie pielęgnacyjne wynosi <strong>3386 zł</strong> tylko w 2026 r. (obwieszczenie MRPiPS, M.P. 2025 poz. 1127); kwotę na kolejny rok ogłasza minister odrębnym obwieszczeniem.</p>
+
   <h2>Wniosek do ZUS i termin na wyrównanie</h2>
   <p>Wniosek o świadczenie wspierające składa się do ZUS wyłącznie elektronicznie: przez PUE/eZUS, portal Emp@tia albo bankowość elektroniczną. ZUS przyjmuje go najwcześniej w miesiącu, w którym decyzja WZON stała się ostateczna. Jeżeli złożysz wniosek w ciągu 3 miesięcy od dnia <strong>wydania</strong> decyzji, świadczenie przysługuje od miesiąca, w którym złożono wniosek do WZON (art. 26 ust. 2 ustawy). Później – od miesiąca złożenia wniosku do ZUS (art. 26 ust. 1).</p>
-<h2 id="zrodla">Źródła</h2><ul class="list-disc pl-5"><li><a href="https://api.sejm.gov.pl/eli/acts/DU/2026/873/text.pdf" rel="noopener" target="_blank">Ustawa z dnia 7 lipca 2023 r. o świadczeniu wspierającym (tekst jedn. Dz.U. 2026 poz. 873)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002581" rel="noopener" target="_blank">Rozporządzenie Ministra Rodziny i Polityki Społecznej z dnia 23 listopada 2023 r. w sprawie ustalania poziomu potrzeby wsparcia (Dz.U. 2023 poz. 2581)</a></li><li><a href="https://www.zus.pl/swiadczenia/renty/kwoty-najnizszych-swiadczen-emerytalno-rentowych" rel="noopener" target="_blank">ZUS – kwoty najniższych świadczeń od 1 marca 2026 r. (renta socjalna 1978,49 zł)</a></li><li><a href="https://www.zus.pl/-/%C5%9Awiadczenie-wspieraj%C4%85ce-dla-os%C3%B3b-z-niepe%C5%82nosprawno%C5%9Bci%C4%85-2" rel="noopener" target="_blank">ZUS – Świadczenie wspierające dla osób z niepełnosprawnością</a></li><li><a href="https://www.gov.pl/web/rodzina/swiadczenie-wspierajace" rel="noopener" target="_blank">gov.pl (MRPiPS) – Świadczenie wspierające</a></li><li><a href="https://www.gov.pl/web/rodzina/pytania-i-odpowiedzi---swiadczenie-wspierajace" rel="noopener" target="_blank">gov.pl (MRPiPS) – Pytania i odpowiedzi: świadczenie wspierające</a></li></ul><p class="text-slate-700">Stan prawny na: 14 grudnia 2026 r.</p>
+
+<section id="faq" aria-labelledby="h-faq"><h2 id="h-faq">Najczęstsze pytania</h2><div class="divide-y divide-slate-200"><details class="py-3"><summary class="font-semibold">Ile punktów trzeba mieć, żeby dostać świadczenie wspierające w 2026 roku?</summary><p class="mt-2 text-slate-700">Co najmniej 70 punktów w decyzji WZON (art. 4 ust. 1 ustawy o świadczeniu wspierającym). Od 1 stycznia 2026 r. obowiązuje pełna skala 70–100 pkt.</p></details><details class="py-3"><summary class="font-semibold">Ile wynosi świadczenie wspierające od 1 marca 2026 roku?</summary><p class="mt-2 text-slate-700">Od 1 marca 2026 r. do 28 lutego 2027 r.: 70–74 pkt – 792 zł, 75–79 – 1188 zł, 80–84 – 1583 zł, 85–89 – 2375 zł, 90–94 – 3562 zł, 95–100 – 4353 zł miesięcznie (40–220% renty socjalnej 1978,49 zł).</p></details><details class="py-3"><summary class="font-semibold">Czy świadczenie wspierające zależy od dochodu i jest opodatkowane?</summary><p class="mt-2 text-slate-700">Nie zależy od dochodu (gov.pl) i jest zwolnione z podatku dochodowego (art. 21 ust. 1 pkt 8e ustawy o PIT, dodany ustawą o świadczeniu wspierającym).</p></details><details class="py-3"><summary class="font-semibold">Co się zmieni od 1 marca 2027 roku?</summary><p class="mt-2 text-slate-700">Kwoty w złotych zmienią się wraz z waloryzacją renty socjalnej; progi punktowe i procenty (40–220%) pozostają. Wskaźnika waloryzacji od 1.03.2027 nie znaleźliśmy jeszcze w źródłach urzędowych, więc nie podajemy kwot na 2027 r.</p></details></div></section><h2 id="zrodla">Źródła</h2><ul class="list-disc pl-5"><li><a href="https://api.sejm.gov.pl/eli/acts/DU/2026/873/text.pdf" rel="noopener" target="_blank">Ustawa z dnia 7 lipca 2023 r. o świadczeniu wspierającym (tekst jedn. Dz.U. 2026 poz. 873)</a></li><li><a href="https://api.sejm.gov.pl/eli/acts/DU/2023/2581/text.pdf" rel="noopener" target="_blank">Rozporządzenie Ministra Rodziny i Polityki Społecznej z dnia 23 listopada 2023 r. w sprawie ustalania poziomu potrzeby wsparcia (Dz.U. 2023 poz. 2581)</a></li><li><a href="https://www.zus.pl/swiadczenia/renty/kwoty-najnizszych-swiadczen-emerytalno-rentowych" rel="noopener" target="_blank">ZUS – kwoty najniższych świadczeń od 1 marca 2026 r. (renta socjalna 1978,49 zł)</a></li><li><a href="https://www.zus.pl/-/%C5%9Awiadczenie-wspieraj%C4%85ce-dla-os%C3%B3b-z-niepe%C5%82nosprawno%C5%9Bci%C4%85-2" rel="noopener" target="_blank">ZUS – Świadczenie wspierające dla osób z niepełnosprawnością</a></li><li><a href="https://www.gov.pl/web/rodzina/swiadczenie-wspierajace" rel="noopener" target="_blank">gov.pl (MRPiPS) – Świadczenie wspierające</a></li><li><a href="https://www.gov.pl/web/rodzina/pytania-i-odpowiedzi---swiadczenie-wspierajace" rel="noopener" target="_blank">gov.pl (MRPiPS) – Pytania i odpowiedzi: świadczenie wspierające</a></li><li><a href="https://www.gov.pl/web/rodzina/informacja-o-podwyzszeniu-kwoty-swiadczenia-pielegnacyjnego-od-1-stycznia-2026-r" rel="noopener" target="_blank">MRPiPS – podwyższenie kwoty świadczenia pielęgnacyjnego od 1.01.2026 (M.P. 2025 poz. 1127)</a></li></ul><p class="text-slate-700">Stan prawny na: 23 grudnia 2026 r.</p>
   <p class="mt-10"><a href="/" class="btn-primary">Policz punkty WZON</a></p>
 </main>
 <footer class="site-footer mt-12">
@@ -127,13 +193,13 @@
       <p class="font-semibold text-slate-900">Przewodniki</p>
       <ul class="mt-2 space-y-1">
         <li><a href="/">Kalkulator punktów WZON</a></li>
-        <li><a href="/punkty-i-kwoty-2026">Punkty i kwoty 2026</a></li><li><a href="/odwolanie-od-decyzji-wzon">Odwołanie od decyzji WZON</a></li><li><a href="/jak-przygotowac-sie-do-oceny-wzon">Jak przygotować się do oceny</a></li>
+        <li><a href="/punkty-i-kwoty-2026">Punkty i kwoty 2026</a></li><li><a href="/ile-punktow-swiadczenie-wspierajace">Ile punktów daje świadczenie</a></li><li><a href="/odwolanie-od-decyzji-wzon">Odwołanie od decyzji WZON</a></li><li><a href="/odwolanie-od-decyzji-wzon-wzor">Wzór wniosku o ponowne rozpatrzenie</a></li><li><a href="/jak-przygotowac-sie-do-oceny-wzon">Jak przygotować się do oceny</a></li>
       </ul>
     </nav>
     <div>
       <p class="font-semibold text-slate-900">Ważne</p>
       <p class="mt-2">Serwis niezależny – niepowiązany z WZON, ZUS ani administracją rządową. To nie jest porada prawna ani medyczna. Ostateczną liczbę punktów ustala WZON, a kwotę świadczenia – ZUS.</p>
-      <p class="mt-2">Ostatnia aktualizacja: 14 grudnia 2026 r.</p>
+      <p class="mt-2">Ostatnia aktualizacja: 23 grudnia 2026 r.</p>
     </div>
     <div>
       <p class="font-semibold text-slate-900">Serwis</p>

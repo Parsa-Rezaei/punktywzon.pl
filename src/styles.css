@@ -98,3 +98,10 @@ html.hc .row-top { outline: 3px solid #0f625c; }
 /* Zablokowany podgląd wniosku – szare paski zamiast treści (treść płatnego dokumentu nie trafia do strony) */
 .locked-bar { display: block; height: .7rem; border-radius: 999px; background: #cbd5e1; margin: .55rem 0; }
 .locked-bar.w-90 { width: 90%; } .locked-bar.w-75 { width: 75%; } .locked-bar.w-60 { width: 60%; } .locked-bar.w-40 { width: 40%; }
+
+.answer { border: 1px solid #cfe3e0; border-left: 4px solid #0f625c; border-radius: .75rem; padding: 1rem 1.25rem; background: #f4faf9; max-width: 44rem; }
+.template { border: 1px dashed #94a3b8; border-radius: .75rem; padding: 1rem 1.25rem; background: #fff; margin-top: 1rem; }
+.page details { padding: .75rem 0; }
+.page details p { margin-top: .5rem; }
+.page table { margin-top: .5rem; }
+.page th, .page td { border-bottom: 1px solid #e2e8f0; }
