@@ -120,7 +120,7 @@ def page(path, title, desc, h1, body, crumb, kind='Article', answer=None, faq=No
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://aiweblifting.com; style-src 'self'; img-src 'self' https://aiweblifting.com; font-src 'self'; connect-src 'self' https://aiweblifting.com wss://aiweblifting.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; frame-src https://aiweblifting.com; media-src https://aiweblifting.com https://storage.googleapis.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
@@ -162,6 +162,7 @@ def page(path, title, desc, h1, body, crumb, kind='Article', answer=None, faq=No
   <p class="mt-10"><a href="/" class="btn-primary">Policz punkty WZON</a></p>
 </main>
 {FOOTER}
+<script src="https://aiweblifting.com/widget.js" data-client="punktywzon-pl" data-token="be80708b-fa96-4ce9-8166-c9dc874a510a" async></script>
 </body>
 </html>
 '''
@@ -496,6 +497,7 @@ PRIV = '''
   <p class="hero-lead mt-6">Kalkulator działa w Twojej przeglądarce. Wpisane dane – w tym informacje o zdrowiu i PESEL – nie są wysyłane do serwisu. Serwis sam nie używa plików cookies ani analityki; cookies może zapisać tylko operator płatności (Stripe) na własnej stronie.</p>
   <h2>Administrator</h2>
   <p>Administratorem danych jest Mohammad Parsa Rezaei, ul. Politechniki 3B, pok. 717, 93-590 Łódź, e-mail: <a href="mailto:parsa.rezaei.2014@gmail.com">parsa.rezaei.2014@gmail.com</a>.</p>
+<p><strong>Czat i asystent głosowy AI.</strong> Na stronie działa czat tekstowy i głosowy AiWebLifting (aiweblifting.com). Odpowiada sztuczna inteligencja, nie człowiek, i może się mylić. Skrypt czatu ładuje się z serwera aiweblifting.com, który otrzymuje techniczne dane połączenia (np. adres IP). Czat może otrzymać adres i tytuł strony, tekst widoczny na stronie (do ok. 5000 znaków) oraz to, co napiszesz lub powiesz w czacie. Formularze i kalkulatory same nie wysyłają wpisanych danych, ale dane wyświetlone na ekranie (np. w wyniku lub podglądzie dokumentu) mogą trafić do czatu – to wyjątek od zapewnień, że dane zostają tylko w przeglądarce. Mikrofon działa tylko po Twojej zgodzie w przeglądarce. Czat zapisuje ustawienia i ostatnie wiadomości w pamięci przeglądarki (localStorage), od 30 minut do ok. 14 dni. Nie podawaj w czacie numeru PESEL, danych o zdrowiu, numerów kont ani haseł. Podstawa: art. 6 ust. 1 lit. f RODO (odpowiadanie na pytania użytkowników).</p>
   <h2>Dane w kalkulatorze i formularzach</h2>
   <p>Dane wpisywane do kalkulatora i generatora wniosku są przetwarzane wyłącznie lokalnie w Twojej przeglądarce i nie są przesyłane do administratora. Pliki PDF powstają na Twoim urządzeniu. Formularz jest przechowywany w pamięci bieżącej karty przeglądarki (sessionStorage) i usuwany po jej zamknięciu lub po kliknięciu „Usuń wszystkie dane". Na stałe (localStorage) – tylko po zaznaczeniu „Zapamiętaj na tym urządzeniu". PESEL nie jest zapisywany na stałe. Na czas płatności pełny formularz jest tymczasowo zapisywany w bieżącej karcie, aby po powrocie utworzyć PDF, i usuwany po jego pobraniu.</p>
   <h2>Pliki cookies i analityka</h2>

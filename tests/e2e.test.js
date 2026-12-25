@@ -67,6 +67,7 @@ async function mockVerify(page) {
 
 async function newPage(browser, opts = {}) {
   const context = await browser.newContext({ locale: 'pl-PL', timezoneId: 'Europe/Warsaw', acceptDownloads: true, viewport: { width: 1280, height: 900 }, ...opts });
+  await context.route('https://aiweblifting.com/**', route => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // czat AI – w testach pusty skrypt
   await context.addInitScript(() => {
     window.__csp = [];
     document.addEventListener('securitypolicyviolation', e => window.__csp.push(`${e.violatedDirective} ${e.blockedURI}`));
@@ -76,7 +77,7 @@ async function newPage(browser, opts = {}) {
   page.external = [];
   page.on('pageerror', e => page.errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error' && !m.text().includes('Cross-Origin-Opener-Policy header has been ignored')) page.errors.push(m.text()); });
-  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|wzon\.test)(:\d+)?\/|data:|blob:|https:\/\/buy\.stripe\.com\/)/.test(u)) page.external.push(u); }); // buy.stripe.com = nawigacja do płatności
+  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|wzon\.test)(:\d+)?\/|data:|blob:|https:\/\/aiweblifting\.com\/widget\.js|https:\/\/buy\.stripe\.com\/)/.test(u)) page.external.push(u); }); // buy.stripe.com = nawigacja do płatności
   await mockVerify(page);
   return { context, page };
 }
